@@ -38,9 +38,12 @@ export default function Sidebar({ profile }: { profile: Profile }) {
       <nav className="flex-1 px-3 py-4 space-y-0.5">
         {navItems.map((item) => {
           const Icon = item.icon;
+
           const isActive =
-            pathname === item.href ||
-            pathname.startsWith(item.href + "/");
+            item.href === "/dashboard"
+              ? pathname === "/dashboard"
+              : pathname === item.href || pathname.startsWith(item.href + "/");
+
           return (
             <Link
               key={item.href}
@@ -75,6 +78,7 @@ export default function Sidebar({ profile }: { profile: Profile }) {
             </p>
           </div>
         </div>
+
         <form action={signOut}>
           <button
             type="submit"
@@ -85,6 +89,7 @@ export default function Sidebar({ profile }: { profile: Profile }) {
           </button>
         </form>
       </div>
+
     </aside>
   );
 }
