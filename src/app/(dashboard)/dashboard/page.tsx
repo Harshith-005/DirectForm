@@ -1,0 +1,144 @@
+import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
+import Link from "next/link";
+import { FileText, Plus, ArrowRight, Inbox } from "lucide-react";
+import { Form } from "@/types";
+
+export default async function DashboardPage() {
+  const supabase = await createClient();
+  const serviceClient = createServiceClient();
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  // Fetch user's forms
+  const { data: forms } = await serviceClient
+    .from("forms")
+    .select("*")
+    .eq("user_id", user?.id)
+    .order("created_at", { ascending: false });
+
+  // Fetch submission counts for each form
+  const formsWithCounts = await Promise.all(
+    (forms || []).map(async (form: Form) => {
+      const { count } = await serviceClient
+        .from("submissions")
+        .select("*", { count: "exact", head: true })
+        .eq("form_id", form.id);
+      return { ...form, submission_count: count || 0 };
+    })
+  );
+
+  const totalSubmissions = formsWithCounts.reduce(
+    (acc, form) => acc + form.submission_count, 0
+  );
+
+  return (
+    <div>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-xl font-semibold text-black tracking-tight">
+            Dashboard
+          </h1>
+          <p className="text-sm text-[hsl(var(--muted-foreground))] mt-0.5">
+            Manage your forms and view submissions
+          </p>
+        </div>
+        <Link
+          href="/dashboard/forms/new"
+          className="flex items-center gap-2 bg-black text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-black/90 transition-colors"
+        >
+          <Plus className="w-4 h-4" />
+          New Form
+        </Link>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        {[
+          { label: "Total Forms", value: forms?.length || 0 },
+          { label: "Total Submissions", value: totalSubmissions },
+          { label: "Active Forms", value: forms?.length || 0 },
+        ].map((stat) => (
+          <div
+            key={stat.label}
+            className="bg-white border border-[hsl(var(--border))] rounded-md px-5 py-4"
+          >
+            <p className="text-xs text-[hsl(var(--muted-foreground))] uppercase tracking-wide">
+              {stat.label}
+            </p>
+            <p className="text-2xl font-semibold text-black mt-1">
+              {stat.value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Forms List */}
+      <div className="bg-white border border-[hsl(var(--border))] rounded-md">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[hsl(var(--border))]">
+          <h2 className="text-sm font-medium text-black">Your Forms</h2>
+          <span className="text-xs text-[hsl(var(--muted-foreground))]">
+            {forms?.length || 0} forms
+          </span>
+        </div>
+
+        {formsWithCounts.length === 0 ? (
+          // Empty state
+          <div className="flex flex-col items-center justify-center py-16 px-8">
+            <div className="w-10 h-10 rounded-full bg-[hsl(var(--muted))] flex items-center justify-center mb-3">
+              <Inbox className="w-5 h-5 text-[hsl(var(--muted-foreground))]" />
+            </div>
+            <p className="text-sm font-medium text-black">No forms yet</p>
+            <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1 text-center">
+              Create your first form and start collecting submissions
+            </p>
+            <Link
+              href="/dashboard/forms/new"
+              className="mt-4 flex items-center gap-2 bg-black text-white text-xs font-medium px-4 py-2 rounded-md hover:bg-black/90 transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Create a form
+            </Link>
+          </div>
+        ) : (
+          <div className="divide-y divide-[hsl(var(--border))]">
+            {formsWithCounts.map((form) => (
+              <div
+                key={form.id}
+                className="flex items-center justify-between px-5 py-4 hover:bg-[hsl(var(--muted))/30] transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-md bg-[hsl(var(--muted))] flex items-center justify-center shrink-0">
+                    <FileText className="w-4 h-4 text-[hsl(var(--muted-foreground))]" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-black">
+                      {form.name}
+                    </p>
+                    <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
+                      {form.submission_count} submission{form.submission_count !== 1 ? "s" : ""}
+                      {" · "}
+                      {new Date(form.created_at).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`/dashboard/forms/${form.id}`}
+                  className="flex items-center gap-1.5 text-xs text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+                >
+                  View
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
