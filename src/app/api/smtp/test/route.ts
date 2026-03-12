@@ -32,8 +32,8 @@ export async function POST(request: NextRequest) {
     });
 
     await transporter.sendMail({
-      from: `"StaticForm" <${smtp_from}>`,
-      to: user.email,
+        from: `"StaticForm" <${smtp_from}>`,
+        to: user.email!,
       subject: "StaticForm — SMTP Test Email",
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
