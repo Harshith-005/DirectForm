@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Zap, ArrowRight, Shield, Bell, Download, Code } from "lucide-react";
 import TypingCode from "@/components/landing/typing-code";
 import DataFlow from "@/components/landing/data-flow";
+import FrameworkTabs from "@/components/landing/framework-tabs";
 
 export default function LandingPage() {
   return (
@@ -30,6 +31,9 @@ export default function LandingPage() {
             </Link>
             <Link href="/signup" className="bg-black text-white text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 transition-colors">
               Get started free
+            </Link>
+            <Link href="/docs" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors hidden sm:block">
+              Docs
             </Link>
           </div>
         </div>
@@ -78,12 +82,28 @@ export default function LandingPage() {
       </section>
 
       {/* Code snippet */}
-      <section className="pb-20 px-6">
+      <section className="pb-12 px-6">
         <div className="max-w-2xl mx-auto">
           <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mb-4 font-mono uppercase tracking-widest">
             That's all the code you need
           </p>
           <TypingCode />
+        </div>
+      </section>
+
+      {/* Framework Tabs */}
+      <section className="pb-20 px-6">
+        <div className="max-w-2xl mx-auto">
+          <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mb-4 font-mono uppercase tracking-widest">
+            Works with any framework
+          </p>
+          <FrameworkTabs />
+          <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mt-4">
+            Works with HTML, React, Vue, Svelte, Angular and any other frontend framework.{" "}
+            <Link href="/docs" className="text-black underline">
+              Read the docs →
+            </Link>
+          </p>
         </div>
       </section>
 
