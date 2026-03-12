@@ -89,17 +89,17 @@ export async function POST(
     }
 
     // ─── 8. SEND EMAIL ───
-    if (form.email_notify) {
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("email")
-        .eq("id", form.user_id)
-        .single();
-
-      if (profile?.email) {
-        await sendSubmissionEmail(form, profile.email, cleanData);
-      }
-    }
+    // ─── 8. SEND EMAIL ───
+    // if (form.email_notify) {
+    //   const { data: profile } = await supabase
+    //     .from("profiles")
+    //     .select("email")
+    //     .eq("id", form.user_id)
+    //     .single();
+    //   if (profile?.email) {
+    //     await sendSubmissionEmail(form, profile.email, cleanData);
+    //   }
+    // }
 
     // ─── 9. RESPOND ───
     const isJsonRequest = contentType.includes("application/json");
