@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Zap, ArrowRight } from "lucide-react";
+import DocsCodeBlock from "@/components/docs/code-block";
 
 export default function DocsPage() {
   return (
@@ -195,19 +196,11 @@ export default function DocsPage() {
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
               The simplest integration — just set your form action to your endpoint.
             </p>
-            <div className="bg-[#0a0a0a] rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-                <span className="text-white/40 text-xs">contact.html</span>
-              </div>
-              <pre className="p-5 font-mono text-xs text-[#7dd3fc] leading-relaxed overflow-x-auto">{`<form
-  action="https://staticform-nine.vercel.app/f/YOUR_ID"
-  method="POST"
->
-  <input type="email" name="email" required />
-  <textarea name="message" required></textarea>
-  <button type="submit">Send</button>
-</form>`}</pre>
-            </div>
+            <DocsCodeBlock
+              filename="contact.html"
+              language="html"
+              code={`<form\n  action="https://staticform-nine.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
+            />
           </section>
 
           {/* React */}
@@ -218,29 +211,11 @@ export default function DocsPage() {
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
               Use the Fetch API to submit form data from your React component.
             </p>
-            <div className="bg-[#0a0a0a] rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-                <span className="text-white/40 text-xs">ContactForm.jsx</span>
-              </div>
-              <pre className="p-5 font-mono text-xs text-white/80 leading-relaxed overflow-x-auto">{`export default function ContactForm() {
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    await fetch(
-      "https://staticform-nine.vercel.app/f/YOUR_ID",
-      { method: "POST", body: formData }
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <input type="email" name="email" required />
-      <textarea name="message" required />
-      <button type="submit">Send</button>
-    </form>
-  );
-}`}</pre>
-            </div>
+            <DocsCodeBlock
+              filename="ContactForm.jsx"
+              language="jsx"
+              code={`export default function ContactForm() {\n  async function handleSubmit(e) {\n    e.preventDefault();\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://staticform-nine.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input type="email" name="email" required />\n      <textarea name="message" required />\n      <button type="submit">Send</button>\n    </form>\n  );\n}`}
+            />
           </section>
 
           {/* Vue */}
@@ -251,28 +226,11 @@ export default function DocsPage() {
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
               Use Vue's submit event modifier to handle form submissions.
             </p>
-            <div className="bg-[#0a0a0a] rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-                <span className="text-white/40 text-xs">ContactForm.vue</span>
-              </div>
-              <pre className="p-5 font-mono text-xs text-white/80 leading-relaxed overflow-x-auto">{`<template>
-  <form @submit.prevent="handleSubmit">
-    <input type="email" name="email" required />
-    <textarea name="message" required />
-    <button type="submit">Send</button>
-  </form>
-</template>
-
-<script setup>
-async function handleSubmit(e) {
-  const formData = new FormData(e.target);
-  await fetch(
-    "https://staticform-nine.vercel.app/f/YOUR_ID",
-    { method: "POST", body: formData }
-  );
-}
-</script>`}</pre>
-            </div>
+            <DocsCodeBlock
+              filename="ContactForm.vue"
+              language="vue"
+              code={`<template>\n  <form @submit.prevent="handleSubmit">\n    <input type="email" name="email" required />\n    <textarea name="message" required />\n    <button type="submit">Send</button>\n  </form>\n</template>\n\n<script setup>\nasync function handleSubmit(e) {\n  const formData = new FormData(e.target);\n  await fetch(\n    "https://staticform-nine.vercel.app/f/YOUR_ID",\n    { method: "POST", body: formData }\n  );\n}\n</script>`}
+            />
           </section>
 
           {/* Svelte */}
@@ -283,26 +241,11 @@ async function handleSubmit(e) {
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
               Use Svelte's event directive to handle form submissions cleanly.
             </p>
-            <div className="bg-[#0a0a0a] rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-                <span className="text-white/40 text-xs">ContactForm.svelte</span>
-              </div>
-              <pre className="p-5 font-mono text-xs text-white/80 leading-relaxed overflow-x-auto">{`<script>
-  async function handleSubmit(e) {
-    const formData = new FormData(e.target);
-    await fetch(
-      "https://staticform-nine.vercel.app/f/YOUR_ID",
-      { method: "POST", body: formData }
-    );
-  }
-</script>
-
-<form on:submit|preventDefault={handleSubmit}>
-  <input type="email" name="email" required />
-  <textarea name="message" required />
-  <button type="submit">Send</button>
-</form>`}</pre>
-            </div>
+            <DocsCodeBlock
+              filename="ContactForm.svelte"
+              language="svelte"
+              code={`<script>\n  async function handleSubmit(e) {\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://staticform-nine.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n</script>\n\n<form on:submit|preventDefault={handleSubmit}>\n  <input type="email" name="email" required />\n  <textarea name="message" required />\n  <button type="submit">Send</button>\n</form>`}
+            />
           </section>
 
           {/* Angular */}
@@ -313,26 +256,11 @@ async function handleSubmit(e) {
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
               Use Angular's HttpClient to post form data to your endpoint.
             </p>
-            <div className="bg-[#0a0a0a] rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
-                <span className="text-white/40 text-xs">contact.component.ts</span>
-              </div>
-              <pre className="p-5 font-mono text-xs text-white/80 leading-relaxed overflow-x-auto">{`import { HttpClient } from "@angular/common/http";
-
-export class ContactComponent {
-  constructor(private http: HttpClient) {}
-
-  handleSubmit(e: Event) {
-    const formData = new FormData(
-      e.target as HTMLFormElement
-    );
-    this.http.post(
-      "https://staticform-nine.vercel.app/f/YOUR_ID",
-      formData
-    ).subscribe();
-  }
-}`}</pre>
-            </div>
+            <DocsCodeBlock
+              filename="contact.component.ts"
+              language="typescript"
+              code={`import { HttpClient } from "@angular/common/http";\n\nexport class ContactComponent {\n  constructor(private http: HttpClient) {}\n\n  handleSubmit(e: Event) {\n    const formData = new FormData(\n      e.target as HTMLFormElement\n    );\n    this.http.post(\n      "https://staticform-nine.vercel.app/f/YOUR_ID",\n      formData\n    ).subscribe();\n  }\n}`}
+            />
           </section>
 
           {/* Reserved Fields */}
@@ -412,12 +340,12 @@ export class ContactComponent {
               Turnstile is invisible to real users and never shows annoying puzzles.
               Simply enable it in your form settings and add the Turnstile widget to your form.
             </p>
-            <div className="mt-4 bg-[#0a0a0a] rounded-lg p-5 font-mono text-xs text-white/80 overflow-x-auto">
-              <pre>{`<!-- Add Turnstile script -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
-
-<!-- Add widget inside your form -->
-<div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>`}</pre>
+            <div className="mt-4">
+              <DocsCodeBlock
+                filename="turnstile.html"
+                language="html"
+                code={`<!-- Add Turnstile script -->\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>\n\n<!-- Add widget inside your form -->\n<div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>`}
+              />
             </div>
           </section>
 
