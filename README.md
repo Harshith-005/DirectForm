@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StaticForm
+
+**Forms for static websites.**
+
+StaticForm lets you add working contact forms to any static website in under **5 minutes** — no backend code, no servers, no hassle.
+
+Just point your HTML form to a StaticForm endpoint and submissions are automatically stored, emailed to you, and visible in a clean dashboard.
+
+---
+
+## Example
+
+This is all you need to make a form work:
+
+```html
+<form action="https://staticform.io/f/YOUR_FORM_ID" method="POST">
+  <input type="email" name="email" placeholder="Your email" required />
+  <textarea name="message" placeholder="Your message" required></textarea>
+  <button type="submit">Send</button>
+</form>
+```
+
+No JavaScript required.
+
+---
+
+## Features
+
+* ⚡ **One-line HTML integration**
+  Just change your form `action`.
+
+* 📩 **Email notifications**
+  Receive an email for every submission.
+
+* 🛡 **Spam protection**
+  Built-in bot protection.
+
+* 📊 **Submission dashboard**
+  View and manage all form submissions.
+
+* 📁 **CSV export**
+  Download submissions anytime.
+
+* 🌐 **Works everywhere**
+  Compatible with any static site.
+
+---
+
+## Tech Stack
+
+StaticForm is built using modern developer tools:
+
+* **Next.js** – Full-stack React framework
+* **Supabase** – Database and authentication
+* **Resend** – Email delivery
+* **Upstash Redis** – Rate limiting
+* **Cloudflare Turnstile** – Spam protection
+* **Tailwind CSS + shadcn/ui** – UI components
+* **TypeScript** – Type safety
+
+---
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
+
+```bash
+git clone https://github.com/Harshith-005/staticform
+cd staticform
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3030
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src
+ ├─ app
+ │   ├─ (auth)
+ │   │   ├─ login
+ │   │   └─ signup
+ │   ├─ (dashboard)
+ │   │   ├─ dashboard
+ │   │   ├─ forms
+ │   │   └─ settings
+ │   ├─ api
+ │   └─ page.tsx
+ │
+ ├─ components
+ │   ├─ dashboard
+ │   └─ landing
+ │
+ ├─ lib
+ │   ├─ supabase
+ │   ├─ resend
+ │   └─ redis
+ │
+ └─ types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roadmap
 
-## Deploy on Vercel
+Planned improvements:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* Webhooks for integrations
+* File upload support
+* Form analytics
+* OAuth login
+* Paid plans
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## License
+
+MIT License
+
+---
+
+
