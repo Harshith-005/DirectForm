@@ -21,7 +21,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-white flex">
-      
+
       {/* Left Panel */}
       <div className="hidden lg:flex w-1/2 bg-[hsl(var(--sidebar))] flex-col justify-between p-12">
         <Link href="/" className="flex items-center gap-2">
@@ -38,12 +38,6 @@ export default function LoginPage() {
             "We added a contact form to your static site in under 5 minutes.
             No backend, no hassle."
           </blockquote>
-          {/* <div className="mt-6">
-                <p className="text-white text-sm font-medium">Alex Chen</p>
-                <p className="text-[hsl(var(--sidebar-muted))] text-sm">
-                    Frontend Developer
-                </p>
-                </div> */}
         </div>
 
         <p className="text-[hsl(var(--sidebar-muted))] text-xs">
@@ -54,7 +48,7 @@ export default function LoginPage() {
       {/* Right Panel */}
       <div className="flex-1 flex items-center justify-center px-8">
         <div className="w-full max-w-sm">
-          
+
           {/* Mobile Logo */}
           <Link href="/" className="flex items-center gap-2 mb-8 lg:hidden">
             <div className="w-7 h-7 bg-black rounded-md flex items-center justify-center">
@@ -82,8 +76,9 @@ export default function LoginPage() {
                 name="email"
                 type="email"
                 required
+                disabled={loading}
                 placeholder="you@example.com"
-                className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))]"
+                className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))] disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -104,8 +99,9 @@ export default function LoginPage() {
                 name="password"
                 type="password"
                 required
+                disabled={loading}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))]"
+                className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))] disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -118,9 +114,16 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-black text-white text-sm font-medium py-2 px-4 rounded-md hover:bg-black/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-black text-white text-sm font-medium py-2 px-4 rounded-md hover:bg-black/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              {loading ? "Signing in..." : "Sign in →"}
+              {loading ? (
+                <>
+                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Signing in...
+                </>
+              ) : (
+                "Sign in →"
+              )}
             </button>
           </form>
 
