@@ -40,7 +40,7 @@ export default function LandingPage() {
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[hsl(var(--border))] text-xs text-[hsl(var(--muted-foreground))] mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-[hsl(var(--success))]" />
-            Free to use — no credit card required
+            Free to use — bring your own email — no credit card required
           </div>
 
           <h1 className="text-5xl sm:text-6xl font-bold text-black tracking-tight leading-none">
@@ -108,7 +108,7 @@ export default function LandingPage() {
               {
                 step: "03",
                 title: "Receive submissions",
-                description: "Get email notifications for every submission. View and export data from your dashboard.",
+                description: "Get instant email notifications via your own SMTP. View, manage, and export all submissions from your dashboard.",
               },
             ].map((item) => (
               <div key={item.step} className="relative">
@@ -138,12 +138,12 @@ export default function LandingPage() {
               {
                 icon: Code,
                 title: "One line of HTML",
-                description: "No backend code, no JavaScript required. Just point your form action to your endpoint.",
+                description: "No backend code, no JavaScript required. Just point your form action to your endpoint and you're done.",
               },
               {
                 icon: Bell,
-                title: "Email notifications",
-                description: "Get notified instantly when someone submits your form. Never miss a lead.",
+                title: "Your own email, your rules",
+                description: "Connect your own SMTP (Gmail, Outlook, anything) and get notified instantly from your own email address. No third party email service needed.",
               },
               {
                 icon: Shield,
@@ -176,7 +176,56 @@ export default function LandingPage() {
         </div>
       </section>
 
-{/* CTA */}
+      {/* SMTP Highlight Banner */}
+      <section className="py-16 px-6 bg-[hsl(var(--muted))]">
+        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-8">
+          <div className="flex-1">
+            <h2 className="text-xl font-bold text-black tracking-tight">
+              Use your own email to send notifications
+            </h2>
+            <p className="text-sm text-[hsl(var(--muted-foreground))] mt-2 leading-relaxed">
+              Unlike other form tools, StaticForm lets you connect your own SMTP credentials.
+              Notifications come from your own email address — Gmail, Outlook, or any provider.
+              No email sending limits, no third party dependencies, no extra cost.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Gmail", "Outlook", "Yahoo", "Any SMTP"].map((provider) => (
+                <span
+                  key={provider}
+                  className="px-3 py-1 bg-white border border-[hsl(var(--border))] rounded-full text-xs font-medium text-black"
+                >
+                  {provider}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="w-full sm:w-auto bg-[#0a0a0a] rounded-lg p-5 font-mono text-xs space-y-1.5 shrink-0">
+            <p className="text-white/40"># Your SMTP settings</p>
+            <p>
+              <span className="text-[#86efac]">host</span>
+              <span className="text-white">: </span>
+              <span className="text-[#fca5a5]">smtp.gmail.com</span>
+            </p>
+            <p>
+              <span className="text-[#86efac]">port</span>
+              <span className="text-white">: </span>
+              <span className="text-[#fca5a5]">587</span>
+            </p>
+            <p>
+              <span className="text-[#86efac]">user</span>
+              <span className="text-white">: </span>
+              <span className="text-[#fca5a5]">you@gmail.com</span>
+            </p>
+            <p>
+              <span className="text-[#86efac]">pass</span>
+              <span className="text-white">: </span>
+              <span className="text-[#fca5a5]">****************</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
       <section className="py-24 px-6 bg-black">
         <div className="max-w-xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 text-xs text-white/50 mb-6">
@@ -208,45 +257,16 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-6 bg-white border-t border-black/10">
-        <div className="max-w-5xl mx-auto px-6 flex items-center justify-between">
+      <footer className="py-6 px-6 bg-black border-t border-white/10">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-black rounded-md flex items-center justify-center">
-              <Zap className="w-3.5 h-3.5 text-white" />
+            <div className="w-5 h-5 bg-white rounded-md flex items-center justify-center">
+              <Zap className="w-3 h-3 text-black" />
             </div>
-            <span className="text-black font-semibold text-sm tracking-tight">
-              StaticForm
-            </span>
+            <span className="text-white font-semibold text-xs">StaticForm</span>
           </Link>
-
-          <p className="text-xs text-black/40">
+          <p className="text-xs text-white/30">
             © {new Date().getFullYear()} StaticForm. All rights reserved.
-            <a
-              href="https://github.com/Harshith-005"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-2 inline-block text-black/40 hover:text-black transition-colors"
-            >
-              <svg
-                className="w-4 h-4 inline align-middle"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58
-                0-.29-.01-1.06-.02-2.08-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76
-                -1.09-.74.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99
-                .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93
-                0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17
-                0 0 1.01-.32 3.3 1.23a11.4 11.4 0 013-.4c1.02 0 2.05.14 3 .4
-                2.28-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17
-                .77.84 1.23 1.91 1.23 3.22
-                0 4.61-2.81 5.62-5.49 5.92
-                .43.37.81 1.1.81 2.22
-                0 1.6-.01 2.88-.01 3.27
-                0 .32.21.69.83.57A12.01 12.01 0 0024 12
-                C24 5.37 18.63 0 12 0z"/>
-              </svg>
-            </a>
           </p>
         </div>
       </footer>
