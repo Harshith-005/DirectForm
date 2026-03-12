@@ -4,6 +4,11 @@ export interface Profile {
   id: string;
   email: string;
   plan: Plan;
+  smtp_host: string | null;
+  smtp_port: number | null;
+  smtp_user: string | null;
+  smtp_pass: string | null;
+  smtp_from: string | null;
   created_at: string;
 }
 
