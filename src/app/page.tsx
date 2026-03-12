@@ -29,12 +29,13 @@ export default function LandingPage() {
             <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors">
               Sign in
             </Link>
-            <Link href="/signup" className="bg-black text-white text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 transition-colors">
-              Get started free
-            </Link>
             <Link href="/docs" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors hidden sm:block">
               Docs
             </Link>
+            <Link href="/signup" className="bg-black text-white text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 transition-colors">
+              Get started free
+            </Link>
+            
           </div>
         </div>
       </nav>
