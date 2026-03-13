@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Zap, ArrowRight } from "lucide-react";
 import DocsCodeBlock from "@/components/docs/code-block";
+import MobileDocsNav from "@/components/docs/mobile-nav";
 
 export default function DocsPage() {
   return (
@@ -8,7 +9,7 @@ export default function DocsPage() {
 
       {/* Nav */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-[hsl(var(--border))]">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-6 h-6 bg-black rounded-md flex items-center justify-center">
               <Zap className="w-3.5 h-3.5 text-white" />
@@ -17,7 +18,7 @@ export default function DocsPage() {
               StaticForm
             </span>
           </Link>
-          <div className="flex items-center gap-6">
+          <div className="hidden sm:flex items-center gap-6">
             <Link href="/docs" className="text-sm text-black font-medium">
               Docs
             </Link>
@@ -28,10 +29,22 @@ export default function DocsPage() {
               Get started free
             </Link>
           </div>
+          {/* Mobile nav links */}
+          <div className="flex sm:hidden items-center gap-3">
+            <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors">
+              Sign in
+            </Link>
+            <Link href="/signup" className="bg-black text-white text-xs font-medium px-3 py-1.5 rounded-md hover:bg-black/90 transition-colors">
+              Get started
+            </Link>
+          </div>
         </div>
       </nav>
 
-      <div className="max-w-5xl mx-auto px-6 pt-24 pb-20 flex gap-12">
+      {/* Mobile sidebar */}
+      <MobileDocsNav />
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-36 lg:pt-24 pb-20 flex gap-6 lg:gap-12">
 
         {/* Sidebar */}
         <aside className="hidden lg:block w-52 shrink-0">
@@ -60,6 +73,7 @@ export default function DocsPage() {
                 links: [
                   { label: "Reserved Fields", href: "#reserved-fields" },
                   { label: "Email Notifications", href: "#email-notifications" },
+                  { label: "Auto-Reply", href: "#auto-reply" },
                   { label: "Spam Protection", href: "#spam-protection" },
                   { label: "Rate Limiting", href: "#rate-limiting" },
                   { label: "CSV Export", href: "#csv-export" },
@@ -95,7 +109,7 @@ export default function DocsPage() {
         </aside>
 
         {/* Content */}
-        <main className="flex-1 min-w-0 space-y-16">
+        <main className="flex-1 min-w-0 space-y-12 sm:space-y-16">
 
           {/* Introduction */}
           <section id="introduction">
@@ -179,7 +193,8 @@ export default function DocsPage() {
                 { color: "#86efac", text: "5. Rate limit check (5 req/IP/form/hour)" },
                 { color: "#86efac", text: "6. Store submission in database" },
                 { color: "#86efac", text: "7. Send email notification via your SMTP" },
-                { color: "#86efac", text: "8. Redirect to success page or return JSON" },
+                { color: "#86efac", text: "8. Send auto-reply to submitter (if enabled)" },
+                { color: "#86efac", text: "9. Redirect to success page or return JSON" },
               ].map((line, i) => (
                 <p key={i} style={{ color: line.color }}>
                   {line.text}
@@ -271,7 +286,7 @@ export default function DocsPage() {
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
               These fields are processed by StaticForm and stripped before storing the submission.
             </p>
-            <div className="border border-[hsl(var(--border))] rounded-md overflow-hidden">
+            <div className="border border-[hsl(var(--border))] rounded-md overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-[hsl(var(--muted))]">
                   <tr>
@@ -283,7 +298,7 @@ export default function DocsPage() {
                   {[
                     { field: "_redirect", desc: "URL to redirect to after successful submission" },
                     { field: "_subject", desc: "Custom subject line for notification email" },
-                    { field: "_replyto", desc: "Sets the reply-to address on notification email" },
+                    { field: "_replyto", desc: "Sets the reply-to address on notification email. Also used as the auto-reply recipient." },
                     { field: "cf-turnstile-response", desc: "Cloudflare Turnstile spam protection token" },
                   ].map((row) => (
                     <tr key={row.field}>
@@ -327,6 +342,41 @@ export default function DocsPage() {
                   </div>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Auto-Reply */}
+          <section id="auto-reply">
+            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+              Auto-Reply
+            </h2>
+            <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mb-4">
+              Automatically send a customizable reply email to the person who submitted your form.
+              Perfect for confirming receipt of a message, sharing next steps, or setting expectations
+              on response times.
+            </p>
+            <div className="space-y-4">
+              <div className="p-4 border border-[hsl(var(--border))] rounded-md">
+                <p className="text-sm font-semibold text-black mb-2">How it works</p>
+                <ol className="text-sm text-[hsl(var(--muted-foreground))] space-y-1.5 list-decimal list-inside">
+                  <li>Enable <strong className="text-black">Auto-Reply</strong> in your form settings</li>
+                  <li>Set a custom subject line and message body</li>
+                  <li>The recipient email is auto-detected from the <code className="bg-[hsl(var(--muted))] px-1.5 py-0.5 rounded text-xs">_replyto</code> field or any field named <code className="bg-[hsl(var(--muted))] px-1.5 py-0.5 rounded text-xs">email</code></li>
+                  <li>The reply is sent using your configured SMTP credentials</li>
+                </ol>
+              </div>
+              <DocsCodeBlock
+                filename="auto-reply.html"
+                language="html"
+                code={`<form\n  action="https://staticform-nine.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- This field is used as the auto-reply recipient -->\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n\n  <!-- Or use a hidden _replyto field -->\n  <input type="hidden" name="_replyto" value="user@example.com" />\n\n  <button type="submit">Send</button>\n</form>`}
+              />
+              <div className="p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
+                <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                  <strong className="text-black">Note:</strong> Auto-reply requires SMTP to be
+                  configured in your account settings. If no recipient email is found in the
+                  submission, the auto-reply is silently skipped.
+                </p>
+              </div>
             </div>
           </section>
 
@@ -393,7 +443,7 @@ export default function DocsPage() {
             <h2 className="text-xl font-bold text-black tracking-tight mb-4">
               Response Codes
             </h2>
-            <div className="border border-[hsl(var(--border))] rounded-md overflow-hidden">
+            <div className="border border-[hsl(var(--border))] rounded-md overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-[hsl(var(--muted))]">
                   <tr>

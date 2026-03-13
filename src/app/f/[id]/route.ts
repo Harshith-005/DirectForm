@@ -1,7 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/server";
 import { validateTurnstile } from "@/lib/turnstile/validate";
 import { rateLimit } from "@/lib/redis/rateLimit";
-import { sendSubmissionEmail } from "@/lib/resend/sendEmail";
+import { sendSubmissionEmail, sendAutoReplyEmail } from "@/lib/resend/sendEmail";
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 
@@ -54,6 +54,7 @@ export async function POST(
     // ─── 4. EXTRACT RESERVED FIELDS ───
     const redirectUrl =
       rawData._redirect || form.redirect_url || `${process.env.NEXT_PUBLIC_APP_URL}/thanks`;
+    const replyTo = rawData._replyto;
 
     // Strip reserved fields before storing
     const { _redirect, _subject, _replyto, "cf-turnstile-response": token, ...cleanData } = rawData;
@@ -88,16 +89,30 @@ export async function POST(
       return NextResponse.json({ error: "Failed to save submission" }, { status: 500 });
     }
 
-    // ─── 8. SEND EMAIL ───
-    if (form.email_notify) {
-      const { data: profile } = await supabase
+    // ─── 8. SEND EMAIL & AUTO-REPLY ───
+    const needsProfile = form.email_notify || form.auto_reply_enabled;
+    let profile = null;
+
+    if (needsProfile) {
+      const { data } = await supabase
         .from("profiles")
         .select("*")
         .eq("id", form.user_id)
         .single();
+      profile = data;
+    }
 
-      if (profile) {
-        await sendSubmissionEmail(form, profile, cleanData);
+    if (form.email_notify && profile) {
+      await sendSubmissionEmail(form, profile, cleanData);
+    }
+
+    // ─── 9. AUTO-REPLY ───
+    if (form.auto_reply_enabled && profile) {
+      const recipientEmail = replyTo || cleanData.email;
+      if (recipientEmail) {
+        sendAutoReplyEmail(form, profile, recipientEmail).catch((err) =>
+          console.error("Auto-reply error:", err)
+        );
       }
     }
 

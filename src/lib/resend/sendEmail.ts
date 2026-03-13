@@ -59,3 +59,48 @@ export async function sendSubmissionEmail(
     `,
   });
 }
+
+export async function sendAutoReplyEmail(
+  form: Form,
+  profile: Profile,
+  recipientEmail: string
+) {
+  // Need SMTP to send
+  if (
+    !profile.smtp_host ||
+    !profile.smtp_user ||
+    !profile.smtp_pass ||
+    !profile.smtp_from
+  ) {
+    console.log("No SMTP configured for user — skipping auto-reply");
+    return;
+  }
+
+  const transporter = createTransport({
+    host: profile.smtp_host,
+    port: profile.smtp_port || 587,
+    secure: profile.smtp_port === 465,
+    auth: {
+      user: profile.smtp_user,
+      pass: profile.smtp_pass,
+    },
+  });
+
+  const subject = form.auto_reply_subject || "Thanks for your submission!";
+  const body = form.auto_reply_body || "We have received your submission and will get back to you soon.";
+
+  await transporter.sendMail({
+    from: `"StaticForm" <${profile.smtp_from}>`,
+    to: recipientEmail,
+    subject,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
+        <h2 style="color:#1E3A5F">${subject}</h2>
+        <p style="font-size:15px;line-height:1.6;color:#333">${body.replace(/\n/g, "<br>")}</p>
+        <p style="margin-top:24px;color:#888;font-size:13px">
+          This is an automated reply from ${form.name}.
+        </p>
+      </div>
+    `,
+  });
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
-import { ArrowLeft, Plus, X } from "lucide-react";
+import { ArrowLeft, Plus, X, Reply } from "lucide-react";
 
 export default function NewFormPage() {
   const router = useRouter();
@@ -13,6 +13,9 @@ export default function NewFormPage() {
   const [domains, setDomains] = useState<string[]>([]);
   const [redirectUrl, setRedirectUrl] = useState("");
   const [emailNotify, setEmailNotify] = useState(true);
+  const [autoReplyEnabled, setAutoReplyEnabled] = useState(false);
+  const [autoReplySubject, setAutoReplySubject] = useState("");
+  const [autoReplyBody, setAutoReplyBody] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,6 +57,9 @@ export default function NewFormPage() {
         allowed_domains: domains,
         redirect_url: redirectUrl.trim() || null,
         email_notify: emailNotify,
+        auto_reply_enabled: autoReplyEnabled,
+        auto_reply_subject: autoReplySubject.trim() || null,
+        auto_reply_body: autoReplyBody.trim() || null,
       })
       .select()
       .single();
@@ -204,6 +210,64 @@ export default function NewFormPage() {
                 />
               </button>
             </div>
+          </div>
+
+          {/* Auto-Reply */}
+          <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5">
+            <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center gap-2">
+                <Reply className="w-4 h-4 text-[hsl(var(--muted-foreground))]" />
+                <h2 className="text-sm font-medium text-black">Auto-Reply</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAutoReplyEnabled(!autoReplyEnabled)}
+                className={`relative w-10 h-5 rounded-full transition-colors ${
+                  autoReplyEnabled ? "bg-black" : "bg-[hsl(var(--border))]"
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${
+                    autoReplyEnabled ? "translate-x-5" : "translate-x-0"
+                  }`}
+                />
+              </button>
+            </div>
+            <p className="text-xs text-[hsl(var(--muted-foreground))] mb-4">
+              Automatically send a reply to the person who submitted the form.
+              The recipient is detected from the <code className="text-xs bg-[hsl(var(--muted))] px-1 py-0.5 rounded">_replyto</code> field or any field named <code className="text-xs bg-[hsl(var(--muted))] px-1 py-0.5 rounded">email</code>.
+            </p>
+
+            {autoReplyEnabled && (
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-black" htmlFor="autoReplySubject">
+                    Reply Subject
+                  </label>
+                  <input
+                    id="autoReplySubject"
+                    type="text"
+                    value={autoReplySubject}
+                    onChange={(e) => setAutoReplySubject(e.target.value)}
+                    placeholder="Thanks for your submission!"
+                    className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-black" htmlFor="autoReplyBody">
+                    Reply Message
+                  </label>
+                  <textarea
+                    id="autoReplyBody"
+                    value={autoReplyBody}
+                    onChange={(e) => setAutoReplyBody(e.target.value)}
+                    placeholder={"Thanks for reaching out! We've received your message and will get back to you within 24 hours."}
+                    rows={4}
+                    className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all resize-none placeholder:text-[hsl(var(--muted-foreground))]"
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           {error && (

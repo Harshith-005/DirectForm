@@ -19,6 +19,9 @@ export interface Form {
   allowed_domains: string[];
   redirect_url: string | null;
   email_notify: boolean;
+  auto_reply_enabled: boolean;
+  auto_reply_subject: string | null;
+  auto_reply_body: string | null;
   created_at: string;
 }
 
