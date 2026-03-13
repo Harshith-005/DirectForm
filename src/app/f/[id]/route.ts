@@ -53,11 +53,11 @@ export async function POST(
 
     // ─── 4. EXTRACT RESERVED FIELDS ───
     const redirectUrl =
-      rawData._redirect || form.redirect_url || `${process.env.NEXT_PUBLIC_APP_URL}/thanks`;
+      rawData._next || rawData._redirect || form.redirect_url || `${process.env.NEXT_PUBLIC_APP_URL}/thanks`;
     const replyTo = rawData._replyto;
 
     // Strip reserved fields before storing
-    const { _redirect, _subject, _replyto, "cf-turnstile-response": token, ...cleanData } = rawData;
+    const { _next, _redirect, _subject, _replyto, "cf-turnstile-response": token, ...cleanData } = rawData;
 
     // ─── 5. TURNSTILE VALIDATION ───
     if (token) {

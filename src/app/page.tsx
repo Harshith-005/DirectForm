@@ -6,8 +6,27 @@ import FrameworkTabs from "@/components/landing/framework-tabs";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function LandingPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "StaticForm",
+    "url": "https://staticform-nine.vercel.app",
+    "description": "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  };
+
   return (
     <div className="min-h-screen relative selection:bg-purple-500/30">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Global Noise Overlay */}
       <div className="fixed inset-0 bg-noise z-50 pointer-events-none"></div>
 
@@ -38,7 +57,7 @@ export default function LandingPage() {
             </Link>
             <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
             <ThemeToggle />
-            <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all">
+            <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
               Get started
             </Link>
           </div>
@@ -77,7 +96,7 @@ export default function LandingPage() {
           <div className="flex items-center justify-center gap-4 mt-10">
             <Link
               href="/signup"
-              className="group flex items-center gap-2 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold px-8 py-3 rounded-md hover:bg-black/90 dark:hover:bg-zinc-100 transition-all dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.25)]"
+              className="group flex items-center gap-2 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold px-8 py-3 rounded-md hover:bg-black/90 dark:hover:bg-zinc-100 transition dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               Start for free
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -303,7 +322,7 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <Link
               href="/signup"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white text-black text-sm font-semibold px-8 py-3.5 rounded-md hover:bg-zinc-200 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white text-black text-sm font-semibold px-8 py-3.5 rounded-md hover:bg-zinc-200 transition hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] shadow-[0_0_15px_rgba(255,255,255,0.1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               Ship your form
               <ArrowRight className="w-4 h-4" />

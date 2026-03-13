@@ -14,8 +14,49 @@ const jbMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StaticForm — Forms for Static Websites",
-  description: "Add working forms to any static website without writing backend code.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://staticform-nine.vercel.app"),
+  title: {
+    default: "StaticForm — Backendless Forms for Static Websites",
+    template: "%s | StaticForm",
+  },
+  description: "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle. Free to use serverless form endpoints.",
+  keywords: ["form backend", "static site forms", "serverless forms", "contact form API", "html forms", "Next.js forms", "email notifications"],
+  authors: [{ name: "StaticForm Team" }],
+  creator: "StaticForm",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://staticform-nine.vercel.app",
+    title: "StaticForm — Backendless Forms for Static Websites",
+    description: "Add a working contact form to any static website in under 5 minutes without writing backend code.",
+    siteName: "StaticForm",
+    images: [
+      {
+        url: "/og-image.png", // Replace with a real 1200x630 image later
+        width: 1200,
+        height: 630,
+        alt: "StaticForm Preview Graph",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "StaticForm — Backendless Forms for Static Websites",
+    description: "Add a working contact form to any static website in under 5 minutes.",
+    images: ["/og-image.png"],
+    creator: "@staticform",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

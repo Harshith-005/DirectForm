@@ -217,7 +217,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="contact.html"
               language="html"
-              code={`<form\n  action="https://staticform-nine.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
+              code={`<form\n  action="https://staticform-nine.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- Redirect to your custom success page -->\n  <input type="hidden" name="_next" value="https://yoursite.com/thanks" />\n\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
             />
           </section>
 
@@ -299,7 +299,7 @@ export default function DocsPage() {
                 </thead>
                 <tbody className="divide-y divide-[hsl(var(--border))]">
                   {[
-                    { field: "_redirect", desc: "URL to redirect to after successful submission" },
+                    { field: "_next", desc: "URL to redirect to after successful submission (e.g. your custom thank you page)" },
                     { field: "_subject", desc: "Custom subject line for notification email" },
                     { field: "_replyto", desc: "Sets the reply-to address on notification email. Also used as the auto-reply recipient." },
                     { field: "cf-turnstile-response", desc: "Cloudflare Turnstile spam protection token" },
