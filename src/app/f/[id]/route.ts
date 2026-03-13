@@ -38,8 +38,15 @@ export async function POST(
       return NextResponse.json({ error: "Domain not allowed" }, { status: 403 });
     }
 
-    // ─── 3. PARSE FORM DATA ───
+    // ─── 3. PARSE & SANITIZE FORM DATA ───
     const contentType = request.headers.get("content-type") || "";
+    const contentLength = parseInt(request.headers.get("content-length") || "0", 10);
+
+    // Limit arbitrary payload size to 2MB to prevent memory exhaustion attacks
+    if (contentLength > 2 * 1024 * 1024) {
+      return NextResponse.json({ error: "Payload too large (Max 2MB)" }, { status: 413 });
+    }
+
     let rawData: Record<string, string> = {};
 
     if (contentType.includes("application/json")) {
@@ -49,6 +56,16 @@ export async function POST(
       formData.forEach((value, key) => {
         rawData[key] = value.toString();
       });
+    }
+
+    // Basic XSS Sanitization: Strip specific dangerous tags from all string values
+    for (const key in rawData) {
+      if (typeof rawData[key] === "string") {
+        rawData[key] = rawData[key]
+          .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "[filtered]") // Remove script blocks
+          .replace(/onerror\s*=\s*(['"]?).*?\1/gi, "[filtered]") // Remove inline event handler exploits
+          .trim();
+      }
     }
 
     // ─── 4. EXTRACT RESERVED FIELDS ───

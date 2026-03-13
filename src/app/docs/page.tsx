@@ -51,7 +51,7 @@ export default function DocsPage() {
 
         {/* Sidebar */}
         <aside className="hidden lg:block w-52 shrink-0">
-          <div className="sticky top-24 space-y-6">
+          <div className="sticky top-24 h-[calc(100vh-8rem)] overflow-y-auto pb-8 space-y-6 pr-4 no-scrollbar">
             {[
               {
                 title: "Getting Started",
