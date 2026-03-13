@@ -37,7 +37,7 @@ export default async function DashboardPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-xl font-semibold text-black tracking-tight">
+          <h1 className="text-xl font-semibold text-foreground tracking-tight">
             Dashboard
           </h1>
           <p className="text-sm text-[hsl(var(--muted-foreground))] mt-0.5">
@@ -62,12 +62,12 @@ export default async function DashboardPage() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-white border border-[hsl(var(--border))] rounded-md px-5 py-4"
+            className="bg-card border border-[hsl(var(--border))] rounded-md px-5 py-4"
           >
             <p className="text-xs text-[hsl(var(--muted-foreground))] uppercase tracking-wide">
               {stat.label}
             </p>
-            <p className="text-2xl font-semibold text-black mt-1">
+            <p className="text-2xl font-semibold text-foreground mt-1">
               {stat.value}
             </p>
           </div>
@@ -75,9 +75,9 @@ export default async function DashboardPage() {
       </div>
 
       {/* Forms List */}
-      <div className="bg-white border border-[hsl(var(--border))] rounded-md">
+      <div className="bg-card border border-[hsl(var(--border))] rounded-md">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[hsl(var(--border))]">
-          <h2 className="text-sm font-medium text-black">Your Forms</h2>
+          <h2 className="text-sm font-medium text-foreground">Your Forms</h2>
           <span className="text-xs text-[hsl(var(--muted-foreground))]">
             {forms?.length || 0} forms
           </span>
@@ -89,7 +89,7 @@ export default async function DashboardPage() {
             <div className="w-10 h-10 rounded-full bg-[hsl(var(--muted))] flex items-center justify-center mb-3">
               <Inbox className="w-5 h-5 text-[hsl(var(--muted-foreground))]" />
             </div>
-            <p className="text-sm font-medium text-black">No forms yet</p>
+            <p className="text-sm font-medium text-foreground">No forms yet</p>
             <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1 text-center">
               Create your first form and start collecting submissions
             </p>
@@ -113,7 +113,7 @@ export default async function DashboardPage() {
                     <FileText className="w-4 h-4 text-[hsl(var(--muted-foreground))]" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-black">
+                    <p className="text-sm font-medium text-foreground">
                       {form.name}
                     </p>
                     <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
@@ -129,7 +129,7 @@ export default async function DashboardPage() {
                 </div>
                 <Link
                   href={`/dashboard/forms/${form.id}`}
-                  className="flex items-center gap-1.5 text-xs text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+                  className="flex items-center gap-1.5 text-xs text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors"
                 >
                   View
                   <ArrowRight className="w-3.5 h-3.5" />

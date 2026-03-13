@@ -120,14 +120,14 @@ export default function FormSettingsPage() {
       <div className="flex items-center gap-4 mb-8">
         <Link
           href={`/dashboard/forms/${id}`}
-          className="flex items-center gap-1.5 text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+          className="flex items-center gap-1.5 text-sm text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
         </Link>
         <div className="w-px h-4 bg-[hsl(var(--border))]" />
         <div>
-          <h1 className="text-xl font-semibold text-black tracking-tight">
+          <h1 className="text-xl font-semibold text-foreground tracking-tight">
             Form Settings
           </h1>
           <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
@@ -140,12 +140,12 @@ export default function FormSettingsPage() {
         <form onSubmit={handleSave} className="space-y-6">
 
           {/* Form Name */}
-          <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5">
-            <h2 className="text-sm font-medium text-black mb-4">
+          <div className="bg-card border border-[hsl(var(--border))] rounded-md p-5">
+            <h2 className="text-sm font-medium text-foreground mb-4">
               Form Details
             </h2>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-black" htmlFor="name">
+              <label className="text-sm font-medium text-foreground" htmlFor="name">
                 Form Name
               </label>
               <input
@@ -159,8 +159,8 @@ export default function FormSettingsPage() {
           </div>
 
           {/* Allowed Domains */}
-          <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5">
-            <h2 className="text-sm font-medium text-black mb-1">
+          <div className="bg-card border border-[hsl(var(--border))] rounded-md p-5">
+            <h2 className="text-sm font-medium text-foreground mb-1">
               Allowed Domains
             </h2>
             <p className="text-xs text-[hsl(var(--muted-foreground))] mb-4">
@@ -178,7 +178,7 @@ export default function FormSettingsPage() {
               <button
                 type="button"
                 onClick={addDomain}
-                className="flex items-center gap-1.5 px-3 py-2 bg-[hsl(var(--muted))] text-black text-sm font-medium rounded-md hover:bg-[hsl(var(--border))] transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 bg-[hsl(var(--muted))] text-foreground text-sm font-medium rounded-md hover:bg-[hsl(var(--border))] transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Add
@@ -206,11 +206,11 @@ export default function FormSettingsPage() {
           </div>
 
           {/* Settings */}
-          <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5 space-y-4">
-            <h2 className="text-sm font-medium text-black">Settings</h2>
+          <div className="bg-card border border-[hsl(var(--border))] rounded-md p-5 space-y-4">
+            <h2 className="text-sm font-medium text-foreground">Settings</h2>
 
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-black" htmlFor="redirect">
+              <label className="text-sm font-medium text-foreground" htmlFor="redirect">
                 Success Redirect URL
               </label>
               <input
@@ -225,7 +225,7 @@ export default function FormSettingsPage() {
 
             <div className="flex items-center justify-between py-2">
               <div>
-                <p className="text-sm font-medium text-black">
+                <p className="text-sm font-medium text-foreground">
                   Email Notifications
                 </p>
                 <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
@@ -270,11 +270,11 @@ export default function FormSettingsPage() {
         </form>
 
         {/* Auto-Reply */}
-        <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5">
+        <div className="bg-card border border-[hsl(var(--border))] rounded-md p-5">
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-2">
               <Reply className="w-4 h-4 text-[hsl(var(--muted-foreground))]" />
-              <h2 className="text-sm font-medium text-black">Auto-Reply</h2>
+              <h2 className="text-sm font-medium text-foreground">Auto-Reply</h2>
             </div>
             <button
               type="button"
@@ -298,7 +298,7 @@ export default function FormSettingsPage() {
           {autoReplyEnabled && (
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black" htmlFor="autoReplySubject">
+                <label className="text-sm font-medium text-foreground" htmlFor="autoReplySubject">
                   Reply Subject
                 </label>
                 <input
@@ -311,7 +311,7 @@ export default function FormSettingsPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black" htmlFor="autoReplyBody">
+                <label className="text-sm font-medium text-foreground" htmlFor="autoReplyBody">
                   Reply Message
                 </label>
                 <textarea
@@ -328,7 +328,7 @@ export default function FormSettingsPage() {
         </div>
 
         {/* Danger Zone */}
-        <div className="bg-white border border-[hsl(var(--error))/30] rounded-md p-5">
+        <div className="bg-card border border-[hsl(var(--error))/30] rounded-md p-5">
           <h2 className="text-sm font-medium text-[hsl(var(--error))] mb-1">
             Danger Zone
           </h2>

@@ -107,7 +107,7 @@ export default function SettingsPage() {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-xl font-semibold text-black tracking-tight">
+        <h1 className="text-xl font-semibold text-foreground tracking-tight">
           Settings
         </h1>
         <p className="text-sm text-[hsl(var(--muted-foreground))] mt-0.5">
@@ -118,10 +118,10 @@ export default function SettingsPage() {
       <div className="max-w-xl space-y-6">
 
         {/* Account Info */}
-        <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5">
-          <h2 className="text-sm font-medium text-black mb-4">Account</h2>
+        <div className="bg-card border border-[hsl(var(--border))] rounded-md p-5">
+          <h2 className="text-sm font-medium text-foreground mb-4">Account</h2>
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-black">Email</label>
+            <label className="text-sm font-medium text-foreground">Email</label>
             <input
               type="email"
               value={profile?.email || ""}
@@ -136,9 +136,9 @@ export default function SettingsPage() {
 
         {/* SMTP Settings */}
         <form onSubmit={handleSave}>
-          <div className="bg-white border border-[hsl(var(--border))] rounded-md p-5">
+          <div className="bg-card border border-[hsl(var(--border))] rounded-md p-5">
             <div className="flex items-center justify-between mb-1">
-              <h2 className="text-sm font-medium text-black">
+              <h2 className="text-sm font-medium text-foreground">
                 Email Notifications
               </h2>
               {isConfigured && (
@@ -154,7 +154,7 @@ export default function SettingsPage() {
 
             {/* Gmail Helper */}
             <div className="bg-[hsl(var(--muted))] rounded-md p-4 mb-6">
-              <p className="text-xs font-medium text-black mb-1">
+              <p className="text-xs font-medium text-foreground mb-1">
                 Using Gmail?
               </p>
               <p className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -163,7 +163,7 @@ export default function SettingsPage() {
                   href="https://myaccount.google.com/apppasswords"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-black underline"
+                  className="text-foreground underline"
                 >
                   App Password
                 </a>
@@ -180,7 +180,7 @@ export default function SettingsPage() {
               {/* SMTP Host */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="col-span-2 space-y-1.5">
-                  <label className="text-sm font-medium text-black">
+                  <label className="text-sm font-medium text-foreground">
                     SMTP Host
                   </label>
                   <input
@@ -192,7 +192,7 @@ export default function SettingsPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium text-black">
+                  <label className="text-sm font-medium text-foreground">
                     Port
                   </label>
                   <input
@@ -207,7 +207,7 @@ export default function SettingsPage() {
 
               {/* SMTP User */}
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black">
+                <label className="text-sm font-medium text-foreground">
                   SMTP Username
                 </label>
                 <input
@@ -221,7 +221,7 @@ export default function SettingsPage() {
 
               {/* SMTP Password */}
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black">
+                <label className="text-sm font-medium text-foreground">
                   SMTP Password
                 </label>
                 <div className="relative">
@@ -235,7 +235,7 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors"
                   >
                     {showPassword ? (
                       <EyeOff className="w-4 h-4" />
@@ -248,7 +248,7 @@ export default function SettingsPage() {
 
               {/* From Email */}
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black">
+                <label className="text-sm font-medium text-foreground">
                   From Email
                 </label>
                 <input

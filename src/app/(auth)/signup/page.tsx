@@ -24,13 +24,13 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white flex">
+    <div className="min-h-screen bg-background flex">
 
       {/* Left Panel */}
       <div className="hidden lg:flex w-1/2 bg-[hsl(var(--sidebar))] flex-col justify-between p-12">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-white rounded-md flex items-center justify-center">
-            <Zap className="w-4 h-4 text-black" />
+          <div className="w-7 h-7 bg-card rounded-md flex items-center justify-center">
+            <Zap className="w-4 h-4 text-foreground" />
           </div>
           <span className="text-white font-semibold text-sm tracking-tight">
             StaticForm
@@ -74,11 +74,11 @@ export default function SignupPage() {
             <div className="w-7 h-7 bg-black rounded-md flex items-center justify-center">
               <Zap className="w-4 h-4 text-white" />
             </div>
-            <span className="text-black font-semibold text-sm">StaticForm</span>
+            <span className="text-foreground font-semibold text-sm">StaticForm</span>
           </Link>
 
           <div className="mb-8">
-            <h1 className="text-2xl font-semibold text-black tracking-tight">
+            <h1 className="text-2xl font-semibold text-foreground tracking-tight">
               Create an account
             </h1>
             <p className="text-[hsl(var(--muted-foreground))] text-sm mt-1">
@@ -98,7 +98,7 @@ export default function SignupPage() {
           ) : (
             <form action={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black" htmlFor="email">
+                <label className="text-sm font-medium text-foreground" htmlFor="email">
                   Email
                 </label>
                 <input
@@ -113,7 +113,7 @@ export default function SignupPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-black" htmlFor="password">
+                <label className="text-sm font-medium text-foreground" htmlFor="password">
                   Password
                 </label>
                 <input
@@ -150,7 +150,7 @@ export default function SignupPage() {
 
               <p className="text-xs text-center text-[hsl(var(--muted-foreground))]">
                 By signing up you agree to our{" "}
-                <Link href="/terms" className="underline hover:text-black">
+                <Link href="/terms" className="underline hover:text-foreground">
                   Terms of Service
                 </Link>
               </p>
@@ -159,7 +159,7 @@ export default function SignupPage() {
 
           <p className="text-center text-sm text-[hsl(var(--muted-foreground))] mt-6">
             Already have an account?{" "}
-            <Link href="/login" className="text-black font-medium hover:underline">
+            <Link href="/login" className="text-foreground font-medium hover:underline">
               Sign in
             </Link>
           </p>

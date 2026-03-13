@@ -48,14 +48,14 @@ export default async function FormSubmissionsPage({
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+            className="flex items-center gap-1.5 text-sm text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
           </Link>
           <div className="w-px h-4 bg-[hsl(var(--border))]" />
           <div>
-            <h1 className="text-xl font-semibold text-black tracking-tight">
+            <h1 className="text-xl font-semibold text-foreground tracking-tight">
               {form.name}
             </h1>
             <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
@@ -101,9 +101,9 @@ export default async function FormSubmissionsPage({
       </div>
 
       {/* Submissions Table */}
-      <div className="bg-white border border-[hsl(var(--border))] rounded-md">
+      <div className="bg-card border border-[hsl(var(--border))] rounded-md">
         <div className="px-5 py-4 border-b border-[hsl(var(--border))]">
-          <h2 className="text-sm font-medium text-black">Submissions</h2>
+          <h2 className="text-sm font-medium text-foreground">Submissions</h2>
         </div>
 
         {!submissions || submissions.length === 0 ? (
@@ -111,7 +111,7 @@ export default async function FormSubmissionsPage({
             <div className="w-10 h-10 rounded-full bg-[hsl(var(--muted))] flex items-center justify-center mb-3">
               <Inbox className="w-5 h-5 text-[hsl(var(--muted-foreground))]" />
             </div>
-            <p className="text-sm font-medium text-black">No submissions yet</p>
+            <p className="text-sm font-medium text-foreground">No submissions yet</p>
             <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
               Add the form endpoint to your site to start collecting submissions
             </p>
@@ -143,7 +143,7 @@ export default async function FormSubmissionsPage({
                     {allFields.map((field) => (
                       <td
                         key={field}
-                        className="px-5 py-3 text-sm text-black max-w-xs truncate"
+                        className="px-5 py-3 text-sm text-foreground max-w-xs truncate"
                       >
                         {submission.data[field] || (
                           <span className="text-[hsl(var(--muted-foreground))]">

@@ -1,107 +1,126 @@
 import Link from "next/link";
-import { Zap, ArrowRight, Shield, Bell, Download, Code } from "lucide-react";
+import { Zap, ArrowRight, Shield, Bell, Download, Code, Cpu } from "lucide-react";
 import TypingCode from "@/components/landing/typing-code";
 import DataFlow from "@/components/landing/data-flow";
 import FrameworkTabs from "@/components/landing/framework-tabs";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen relative selection:bg-purple-500/30">
+      {/* Global Noise Overlay */}
+      <div className="fixed inset-0 bg-noise z-50 pointer-events-none"></div>
 
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-[hsl(var(--border))]">
+      <nav className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-[#030303]/60 backdrop-blur-xl border-b border-black/5 dark:border-white/5">
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-black rounded-md flex items-center justify-center">
-              <Zap className="w-3.5 h-3.5 text-white" />
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="w-6 h-6 bg-black dark:bg-white rounded-md flex items-center justify-center group-hover:scale-105 transition-transform dark:shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+              <Zap className="w-3.5 h-3.5 text-white dark:text-black" />
             </div>
-            <span className="text-black font-semibold text-sm tracking-tight">
+            <span className="text-black dark:text-zinc-100 font-medium text-sm tracking-tight group-hover:text-black/80 dark:group-hover:text-white transition-colors">
               StaticForm
             </span>
           </Link>
           <div className="flex items-center gap-6">
-            <Link href="#how-it-works" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors hidden sm:block">
+            <Link href="#how-it-works" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
               How it works
             </Link>
-            <Link href="#features" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors hidden sm:block">
+            <Link href="#features" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
               Features
             </Link>
-            <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors">
-              Sign in
-            </Link>
-            <Link href="/docs" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors hidden sm:block">
+            {/* Swapped Docs & Sign In */}
+            <Link href="/docs" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
               Docs
             </Link>
-            <Link href="/signup" className="bg-black text-white text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 transition-colors">
-              Get started free
+            <Link href="/login" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
+              Sign in
             </Link>
-            
+            <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
+            <ThemeToggle />
+            <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all">
+              Get started
+            </Link>
           </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[hsl(var(--border))] text-xs text-[hsl(var(--muted-foreground))] mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-[hsl(var(--success))]" />
-            Free to use — bring your own email — no credit card required
+      <section className="pt-36 pb-20 px-6 relative overflow-hidden">
+        {/* Ambient Glows (Hidden in Light Mode to keep it clean) */}
+        <div className="hidden dark:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+        <div className="hidden dark:block absolute top-0 right-0 w-[400px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+        {/* Dot Grid Layered over Node Graph */}
+        <div 
+          className="absolute inset-0 pointer-events-none h-full w-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#333333_1px,transparent_1px)] [background-size:24px_24px] opacity-80 dark:opacity-50 z-0"
+          style={{ maskImage: "radial-gradient(ellipse at center, transparent 10%, black 40%, black 70%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse at center, transparent 10%, black 40%, black 70%, transparent 100%)" }}
+        ></div>
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-xs text-zinc-600 dark:text-zinc-300 mb-8 backdrop-blur-sm dark:shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 dark:shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+            Free to use — completely serverless
           </div>
 
-          <h1 className="text-5xl sm:text-6xl font-bold text-black tracking-tight leading-none">
-            Forms for static
+          <h1 className="text-6xl sm:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
+            <span className="text-gradient">Backendless forms for</span>
             <br />
-            websites.
+            <span className="text-black dark:text-white dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">static websites.</span>
           </h1>
 
-          <p className="text-[hsl(var(--muted-foreground))] text-lg mt-6 max-w-xl mx-auto leading-relaxed">
-            Add a working contact form to any static website in under 5 minutes.
+          <p className="text-zinc-600 dark:text-zinc-400 text-lg sm:text-xl mt-6 max-w-2xl mx-auto leading-relaxed font-light">
+            Add a working contact form to any static website in under <span className="text-black dark:text-white font-medium">5 minutes</span>.
             No backend code, no servers, no hassle.
           </p>
 
-          {/* Data flow in hero */}
-          <div className="mt-10 mb-8">
-            <DataFlow />
-          </div>
-
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-4 mt-10">
             <Link
               href="/signup"
-              className="flex items-center gap-2 bg-black text-white text-sm font-medium px-6 py-2.5 rounded-md hover:bg-black/90 transition-colors"
+              className="group flex items-center gap-2 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold px-8 py-3 rounded-md hover:bg-black/90 dark:hover:bg-zinc-100 transition-all dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.25)]"
             >
               Start for free
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <Link
               href="#how-it-works"
-              className="flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-md border border-[hsl(var(--border))] hover:bg-[hsl(var(--muted))] transition-colors"
+              className="flex items-center gap-2 text-sm font-medium px-8 py-3 rounded-md border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors"
             >
               See how it works
             </Link>
+          </div>
+
+          {/* Data flow in hero */}
+          <div className="mt-20 mb-8 max-w-3xl mx-auto glass-panel rounded-2xl p-4 sm:p-8">
+            <DataFlow />
           </div>
         </div>
       </section>
 
       {/* Code snippet */}
-      <section className="pb-12 px-6">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mb-4 font-mono uppercase tracking-widest">
-            That's all the code you need
+      <section className="pb-16 px-6 relative z-10">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-center text-xs text-indigo-600 dark:text-indigo-400/80 mb-6 font-mono uppercase tracking-[0.2em]">
+            // That's all the code you need
           </p>
-          <TypingCode />
+          <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <TypingCode />
+          </div>
         </div>
       </section>
 
       {/* Framework Tabs */}
-      <section className="pb-20 px-6">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mb-4 font-mono uppercase tracking-widest">
-            Works with any framework
+      <section className="pb-24 px-6 relative z-10 border-b border-black/5 dark:border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-center text-xs text-indigo-600 dark:text-indigo-400/80 mb-6 font-mono uppercase tracking-[0.2em]">
+            // Works with any framework
           </p>
-          <FrameworkTabs />
-          <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mt-4">
-            Works with HTML, React, Vue, Svelte, Angular and any other frontend framework.{" "}
-            <Link href="/docs" className="text-black underline">
+          <div className="glass-panel p-2 rounded-xl">
+            <FrameworkTabs />
+          </div>
+          <p className="text-center text-sm text-zinc-500 mt-6">
+            Works with standard HTML, React, Vue, Svelte, Angular and any other frontend framework.{" "}
+            <Link href="/docs" className="text-zinc-800 dark:text-zinc-300 hover:text-black dark:hover:text-white underline decoration-black/30 dark:decoration-white/30 underline-offset-4 transition-colors">
               Read the docs →
             </Link>
           </p>
@@ -109,39 +128,44 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="py-20 px-6 bg-[hsl(var(--muted))]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold text-black tracking-tight text-center mb-12">
-            Up and running in 3 steps
+      <section id="how-it-works" className="py-24 px-6 relative bg-zinc-50 dark:bg-transparent transition-colors">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white tracking-tight text-center mb-16">
+            Up and running in <span className="text-indigo-600 dark:text-indigo-400">3 steps</span>
           </h2>
           <div className="grid sm:grid-cols-3 gap-8">
             {[
               {
                 step: "01",
-                title: "Create a form",
+                icon: Cpu,
+                title: "Create Endpoint",
                 description: "Sign up and create a form in your dashboard. Get a unique endpoint URL instantly.",
               },
               {
                 step: "02",
+                icon: Code,
                 title: "Add to your site",
-                description: "Point your HTML form's action attribute to your unique StaticForm endpoint.",
+                description: "Point your HTML form's action attribute parameter to your unique StaticForm endpoint.",
               },
               {
                 step: "03",
+                icon: Zap,
                 title: "Receive submissions",
-                description: "Get instant email notifications via your own SMTP. View, manage, and export all submissions from your dashboard.",
+                description: "Get instant email notifications via your own SMTP. Manage submissions from the dashboard.",
               },
             ].map((item) => (
-              <div key={item.step} className="relative">
-                <span className="text-5xl font-bold text-black/10 absolute -top-4 -left-2">
+              <div key={item.step} className="glass-panel glass-panel-hover p-6 rounded-2xl relative overflow-hidden group border-black/5">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 dark:bg-indigo-500/10 blur-[50px] rounded-full group-hover:bg-indigo-500/10 dark:group-hover:bg-indigo-500/20 transition-colors pointer-events-none"></div>
+                <div className="text-6xl font-bold text-black/5 dark:text-white/5 absolute -top-4 -right-2 font-mono">
                   {item.step}
-                </span>
-                <div className="relative pt-6">
-                  <h3 className="text-sm font-semibold text-black mb-2">{item.title}</h3>
-                  <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
-                    {item.description}
-                  </p>
                 </div>
+                <div className="w-10 h-10 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center mb-6">
+                  <item.icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                </div>
+                <h3 className="text-base font-semibold text-black dark:text-white mb-2">{item.title}</h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
@@ -149,45 +173,50 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-20 px-6">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold text-black tracking-tight text-center mb-12">
-            Everything you need
-          </h2>
+      <section id="features" className="py-24 px-6 relative bg-gradient-to-b from-transparent to-white/50 dark:to-[#0a0a0a]">
+        <div className="max-w-4xl mx-auto border-t border-black/5 dark:border-white/5 pt-24">
+          <div className="text-center mb-16">
+             <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white tracking-tight mb-4">
+              Everything you need
+            </h2>
+            <p className="text-zinc-500 dark:text-zinc-400">Professional grade infrastructure for form handling.</p>
+          </div>
+          
           <div className="grid sm:grid-cols-2 gap-4">
             {[
               {
                 icon: Code,
-                title: "One line of HTML",
-                description: "No backend code, no JavaScript required. Just point your form action to your endpoint and you're done.",
+                title: "Zero Dependencies",
+                description: "No backend code, no JavaScript required. Just point your form action to your endpoint and you're done. Works globally on our edge network.",
               },
               {
                 icon: Bell,
-                title: "Your own email, your rules",
-                description: "Connect your own SMTP (Gmail, Outlook, anything) and get notified instantly from your own email address. No third party email service needed.",
+                title: "Bring Your Own Mail",
+                description: "Connect your own SMTP credentials and get notified instantly from your own email address. Absolute control over your deliverability.",
               },
               {
                 icon: Shield,
-                title: "Spam protection",
-                description: "Built-in Cloudflare Turnstile keeps bots out without annoying your users.",
+                title: "Enterprise Anti-Spam",
+                description: "Built-in invisible bot protection stops spam in its tracks without forcing your users to click crosswalks or traffic lights.",
               },
               {
                 icon: Download,
-                title: "CSV export",
-                description: "Download all your submissions as a CSV file anytime. Your data, your control.",
+                title: "Complete Data Portability",
+                description: "Your data belongs to you. Download all your form submissions instantly as a CSV file anytime you need.",
               },
             ].map((feature) => {
               const Icon = feature.icon;
               return (
                 <div
                   key={feature.title}
-                  className="p-5 border border-[hsl(var(--border))] rounded-md hover:border-black/20 transition-colors"
+                  className="p-6 glass-panel glass-panel-hover rounded-xl group relative overflow-hidden"
                 >
-                  <div className="w-8 h-8 rounded-md bg-[hsl(var(--muted))] flex items-center justify-center mb-3">
-                    <Icon className="w-4 h-4 text-black" />
+                  <div className="absolute top-1/2 left-0 w-full h-full bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none -z-10 blur-xl"></div>
+                  <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-black/50 border border-black/10 dark:border-white/10 flex items-center justify-center mb-4 dark:shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
+                    <Icon className="w-5 h-5 text-zinc-900 dark:text-white/80" />
                   </div>
-                  <h3 className="text-sm font-semibold text-black mb-1">{feature.title}</h3>
-                  <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
+                  <h3 className="text-base font-semibold text-black dark:text-white mb-2">{feature.title}</h3>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
                     {feature.description}
                   </p>
                 </div>
@@ -198,96 +227,113 @@ export default function LandingPage() {
       </section>
 
       {/* SMTP Highlight Banner */}
-      <section className="py-16 px-6 bg-[hsl(var(--muted))]">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-8">
+      <section className="py-20 px-6 bg-zinc-50 dark:bg-[#050505] border-y border-black/5 dark:border-white/5 relative overflow-hidden transition-colors">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-black tracking-tight">
-              Use your own email to send notifications
+            <h2 className="text-3xl font-bold text-black dark:text-white tracking-tight">
+              Absolute <span className="text-indigo-600 dark:text-indigo-400">SMTP Control</span>
             </h2>
-            <p className="text-sm text-[hsl(var(--muted-foreground))] mt-2 leading-relaxed">
-              Unlike other form tools, StaticForm lets you connect your own SMTP credentials.
-              Notifications come from your own email address — Gmail, Outlook, or any provider.
-              No email sending limits, no third party dependencies, no extra cost.
+            <p className="text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed font-light text-lg">
+              Unlike generic form tools, StaticForm relies purely on your SMTP credentials.
+              Notifications originate from your own trusted email—meaning unparalleled deliverability, no hidden branding, and no arbitrary sending limits.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {["Gmail", "Outlook", "Yahoo", "Any SMTP"].map((provider) => (
+            <div className="mt-8 flex flex-wrap gap-2">
+              {["Gmail", "Outlook", "Amazon SES", "Postmark"].map((provider) => (
                 <span
                   key={provider}
-                  className="px-3 py-1 bg-white border border-[hsl(var(--border))] rounded-full text-xs font-medium text-black"
+                  className="px-4 py-1.5 bg-white dark:bg-white/[0.02] rounded-full text-xs font-mono text-zinc-700 dark:text-zinc-300 tracking-wide border border-black/10 dark:border-white/10 shadow-sm dark:shadow-none"
                 >
                   {provider}
                 </span>
               ))}
             </div>
           </div>
-          <div className="w-full sm:w-auto bg-[#0a0a0a] rounded-lg p-5 font-mono text-xs space-y-1.5 shrink-0">
-            <p className="text-white/40"># Your SMTP settings</p>
+          <div className="w-full md:w-[360px] glass-panel rounded-xl p-6 font-mono text-sm space-y-2.5 shrink-0 dark:shadow-[0_0_40px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 relative bg-white dark:bg-transparent">
+            <div className="absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"></div>
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+              <span className="ml-2 text-xs text-zinc-500 dark:text-zinc-600">credentials.yml</span>
+            </div>
             <p>
-              <span className="text-[#86efac]">host</span>
-              <span className="text-white">: </span>
-              <span className="text-[#fca5a5]">smtp.gmail.com</span>
+              <span className="text-indigo-600 dark:text-indigo-400">host</span>
+              <span className="text-zinc-500">: </span>
+              <span className="text-emerald-600 dark:text-emerald-300">smtp.provider.com</span>
             </p>
             <p>
-              <span className="text-[#86efac]">port</span>
-              <span className="text-white">: </span>
-              <span className="text-[#fca5a5]">587</span>
+              <span className="text-indigo-600 dark:text-indigo-400">port</span>
+              <span className="text-zinc-500">: </span>
+              <span className="text-emerald-600 dark:text-emerald-300">587</span>
             </p>
             <p>
-              <span className="text-[#86efac]">user</span>
-              <span className="text-white">: </span>
-              <span className="text-[#fca5a5]">you@gmail.com</span>
+              <span className="text-indigo-600 dark:text-indigo-400">user</span>
+              <span className="text-zinc-500">: </span>
+              <span className="text-emerald-600 dark:text-emerald-300">you@domain.com</span>
             </p>
             <p>
-              <span className="text-[#86efac]">pass</span>
-              <span className="text-white">: </span>
-              <span className="text-[#fca5a5]">****************</span>
+              <span className="text-indigo-600 dark:text-indigo-400">pass</span>
+              <span className="text-zinc-500">: </span>
+              <span className="text-zinc-500">****************</span>
             </p>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-6 bg-black">
-        <div className="max-w-xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 text-xs text-white/50 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-            Free forever — no credit card required
+      <section className="py-32 px-6 relative overflow-hidden dark:bg-transparent bg-zinc-950">
+        {/* Glowing orb for CTA */}
+        <div className="hidden dark:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-indigo-600/20 blur-[100px] rounded-full pointer-events-none"></div>
+        <div 
+          className="absolute inset-0 pointer-events-none h-full w-full bg-[radial-gradient(#555555_1px,transparent_1px)] dark:bg-[radial-gradient(#333333_1px,transparent_1px)] [background-size:24px_24px] opacity-30"
+          style={{ maskImage: "radial-gradient(ellipse at center, transparent 0%, black 50%, black 80%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse at center, transparent 0%, black 50%, black 80%, transparent 100%)" }}
+        ></div>
+
+        <div className="max-w-2xl mx-auto text-center relative z-10 bg-zinc-900/50 dark:bg-white/[0.02] backdrop-blur-xl p-12 rounded-3xl border border-white/10 dark:shadow-[0_0_80px_rgba(0,0,0,0.5)]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-black/40 text-xs text-zinc-400 mb-6 font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.8)]" />
+            No credit card ever
           </div>
-          <h2 className="text-4xl font-bold text-white tracking-tight">
-            Ready to get started?
+          <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+            Stop writing backend code.
           </h2>
-          <p className="text-white/50 text-sm mt-3">
-            Add your first form in under 5 minutes.
+          <p className="text-zinc-400 text-lg mt-4 font-light">
+            Deploy your first endpoint in seconds.
           </p>
-          <div className="flex items-center justify-center gap-3 mt-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 bg-white text-black text-sm font-semibold px-6 py-2.5 rounded-md hover:bg-white/90 transition-colors"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white text-black text-sm font-semibold px-8 py-3.5 rounded-md hover:bg-zinc-200 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] shadow-[0_0_15px_rgba(255,255,255,0.1)]"
             >
-              Create your first form
+              Ship your form
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/login"
-              className="inline-flex items-center gap-2 text-white/50 text-sm hover:text-white transition-colors"
+              href="/docs"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 text-zinc-400 text-sm hover:text-white transition-colors px-8 py-3.5"
             >
-              Sign in
+              Read the documentation
             </Link>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-6 px-6 bg-black border-t border-white/10">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-5 h-5 bg-white rounded-md flex items-center justify-center">
-              <Zap className="w-3 h-3 text-black" />
+      <footer className="py-8 px-6 border-t border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-[#030303] transition-colors">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
+            <div className="w-5 h-5 bg-black dark:bg-white rounded-md flex items-center justify-center">
+              <Zap className="w-3 h-3 text-white dark:text-black" />
             </div>
-            <span className="text-white font-semibold text-xs">StaticForm</span>
+            <span className="text-zinc-800 dark:text-zinc-300 font-medium text-xs tracking-wide">STATICFORM</span>
           </Link>
-          <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} StaticForm. All rights reserved.
+          <div className="flex gap-6 text-xs text-zinc-500">
+            <Link href="/privacy" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Terms</Link>
+            <Link href="/contact" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Contact</Link>
+          </div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-600 font-mono">
+            © {new Date().getFullYear()}
           </p>
         </div>
       </footer>

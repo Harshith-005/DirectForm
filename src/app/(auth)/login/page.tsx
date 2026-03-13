@@ -20,13 +20,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white flex">
+    <div className="min-h-screen bg-background flex">
 
       {/* Left Panel */}
       <div className="hidden lg:flex w-1/2 bg-[hsl(var(--sidebar))] flex-col justify-between p-12">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-white rounded-md flex items-center justify-center">
-            <Zap className="w-4 h-4 text-black" />
+          <div className="w-7 h-7 bg-card rounded-md flex items-center justify-center">
+            <Zap className="w-4 h-4 text-foreground" />
           </div>
           <span className="text-white font-semibold text-sm tracking-tight">
             StaticForm
@@ -54,11 +54,11 @@ export default function LoginPage() {
             <div className="w-7 h-7 bg-black rounded-md flex items-center justify-center">
               <Zap className="w-4 h-4 text-white" />
             </div>
-            <span className="text-black font-semibold text-sm">StaticForm</span>
+            <span className="text-foreground font-semibold text-sm">StaticForm</span>
           </Link>
 
           <div className="mb-8">
-            <h1 className="text-2xl font-semibold text-black tracking-tight">
+            <h1 className="text-2xl font-semibold text-foreground tracking-tight">
               Welcome back
             </h1>
             <p className="text-[hsl(var(--muted-foreground))] text-sm mt-1">
@@ -68,7 +68,7 @@ export default function LoginPage() {
 
           <form action={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-black" htmlFor="email">
+              <label className="text-sm font-medium text-foreground" htmlFor="email">
                 Email
               </label>
               <input
@@ -84,12 +84,12 @@ export default function LoginPage() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium text-black" htmlFor="password">
+                <label className="text-sm font-medium text-foreground" htmlFor="password">
                   Password
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+                  className="text-xs text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -131,7 +131,7 @@ export default function LoginPage() {
             Don't have an account?{" "}
             <Link
               href="/signup"
-              className="text-black font-medium hover:underline"
+              className="text-foreground font-medium hover:underline"
             >
               Sign up
             </Link>

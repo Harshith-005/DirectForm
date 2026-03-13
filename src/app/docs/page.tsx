@@ -2,36 +2,39 @@ import Link from "next/link";
 import { Zap, ArrowRight } from "lucide-react";
 import DocsCodeBlock from "@/components/docs/code-block";
 import MobileDocsNav from "@/components/docs/mobile-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
 
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-[hsl(var(--border))]">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-[#030303]/60 backdrop-blur-sm border-b border-[hsl(var(--border))]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-black rounded-md flex items-center justify-center">
-              <Zap className="w-3.5 h-3.5 text-white" />
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="w-6 h-6 bg-black dark:bg-white rounded-md flex items-center justify-center group-hover:scale-105 transition-transform dark:shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+              <Zap className="w-3.5 h-3.5 text-white dark:text-black" />
             </div>
-            <span className="text-black font-semibold text-sm tracking-tight">
+            <span className="text-foreground font-semibold text-sm tracking-tight group-hover:text-black/80 dark:group-hover:text-white transition-colors">
               StaticForm
             </span>
           </Link>
           <div className="hidden sm:flex items-center gap-6">
-            <Link href="/docs" className="text-sm text-black font-medium">
+            <Link href="/docs" className="text-sm text-foreground font-medium">
               Docs
             </Link>
-            <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors">
+            <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors">
               Sign in
             </Link>
-            <Link href="/signup" className="bg-black text-white text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 transition-colors">
+            <div className="hidden sm:block border-l border-[hsl(var(--border))] h-4 mx-2"></div>
+            <ThemeToggle />
+            <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 transition-colors">
               Get started free
             </Link>
           </div>
           {/* Mobile nav links */}
           <div className="flex sm:hidden items-center gap-3">
-            <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors">
+            <Link href="/login" className="text-sm text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors">
               Sign in
             </Link>
             <Link href="/signup" className="bg-black text-white text-xs font-medium px-3 py-1.5 rounded-md hover:bg-black/90 transition-colors">
@@ -88,7 +91,7 @@ export default function DocsPage() {
               },
             ].map((section) => (
               <div key={section.title}>
-                <p className="text-xs font-semibold text-black uppercase tracking-widest mb-2">
+                <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-2">
                   {section.title}
                 </p>
                 <ul className="space-y-1">
@@ -96,7 +99,7 @@ export default function DocsPage() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="text-sm text-[hsl(var(--muted-foreground))] hover:text-black transition-colors"
+                        className="text-sm text-[hsl(var(--muted-foreground))] hover:text-foreground transition-colors"
                       >
                         {link.label}
                       </a>
@@ -113,7 +116,7 @@ export default function DocsPage() {
 
           {/* Introduction */}
           <section id="introduction">
-            <h1 className="text-3xl font-bold text-black tracking-tight mb-4">
+            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-4">
               Documentation
             </h1>
             <p className="text-[hsl(var(--muted-foreground))] leading-relaxed">
@@ -122,7 +125,7 @@ export default function DocsPage() {
               without writing any backend code.
             </p>
             <div className="mt-6 p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
-              <p className="text-sm font-medium text-black mb-1">Your endpoint</p>
+              <p className="text-sm font-medium text-foreground mb-1">Your endpoint</p>
               <code className="text-sm font-mono text-[hsl(var(--muted-foreground))]">
                 https://staticform-nine.vercel.app/f/YOUR_FORM_ID
               </code>
@@ -131,7 +134,7 @@ export default function DocsPage() {
 
           {/* Quick Start */}
           <section id="quick-start">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Quick Start
             </h2>
             <div className="space-y-4">
@@ -157,7 +160,7 @@ export default function DocsPage() {
                     {item.step}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-black">{item.title}</p>
+                    <p className="text-sm font-semibold text-foreground">{item.title}</p>
                     <p className="text-sm text-[hsl(var(--muted-foreground))] mt-0.5">
                       {item.description}
                     </p>
@@ -178,7 +181,7 @@ export default function DocsPage() {
 
           {/* How It Works */}
           <section id="how-it-works">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               How It Works
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mb-4">
@@ -205,7 +208,7 @@ export default function DocsPage() {
 
           {/* HTML */}
           <section id="html">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-2">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-2">
               HTML
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
@@ -220,7 +223,7 @@ export default function DocsPage() {
 
           {/* React */}
           <section id="react">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-2">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-2">
               React
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
@@ -235,7 +238,7 @@ export default function DocsPage() {
 
           {/* Vue */}
           <section id="vue">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-2">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-2">
               Vue
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
@@ -250,7 +253,7 @@ export default function DocsPage() {
 
           {/* Svelte */}
           <section id="svelte">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-2">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-2">
               Svelte
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
@@ -265,7 +268,7 @@ export default function DocsPage() {
 
           {/* Angular */}
           <section id="angular">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-2">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-2">
               Angular
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
@@ -280,7 +283,7 @@ export default function DocsPage() {
 
           {/* Reserved Fields */}
           <section id="reserved-fields">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Reserved Fields
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
@@ -290,8 +293,8 @@ export default function DocsPage() {
               <table className="w-full text-sm">
                 <thead className="bg-[hsl(var(--muted))]">
                   <tr>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-black">Field</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-black">Description</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-foreground">Field</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-foreground">Description</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[hsl(var(--border))]">
@@ -317,7 +320,7 @@ export default function DocsPage() {
 
           {/* Email Notifications */}
           <section id="email-notifications">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Email Notifications
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mb-4">
@@ -332,7 +335,7 @@ export default function DocsPage() {
                 { provider: "Yahoo", host: "smtp.mail.yahoo.com", port: "587", note: "Use an App Password" },
               ].map((provider) => (
                 <div key={provider.provider} className="p-4 border border-[hsl(var(--border))] rounded-md">
-                  <p className="text-sm font-semibold text-black mb-2">{provider.provider}</p>
+                  <p className="text-sm font-semibold text-foreground mb-2">{provider.provider}</p>
                   <div className="font-mono text-xs text-[hsl(var(--muted-foreground))] space-y-1">
                     <p>Host: {provider.host}</p>
                     <p>Port: {provider.port}</p>
@@ -347,7 +350,7 @@ export default function DocsPage() {
 
           {/* Auto-Reply */}
           <section id="auto-reply">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Auto-Reply
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mb-4">
@@ -357,9 +360,9 @@ export default function DocsPage() {
             </p>
             <div className="space-y-4">
               <div className="p-4 border border-[hsl(var(--border))] rounded-md">
-                <p className="text-sm font-semibold text-black mb-2">How it works</p>
+                <p className="text-sm font-semibold text-foreground mb-2">How it works</p>
                 <ol className="text-sm text-[hsl(var(--muted-foreground))] space-y-1.5 list-decimal list-inside">
-                  <li>Enable <strong className="text-black">Auto-Reply</strong> in your form settings</li>
+                  <li>Enable <strong className="text-foreground">Auto-Reply</strong> in your form settings</li>
                   <li>Set a custom subject line and message body</li>
                   <li>The recipient email is auto-detected from the <code className="bg-[hsl(var(--muted))] px-1.5 py-0.5 rounded text-xs">_replyto</code> field or any field named <code className="bg-[hsl(var(--muted))] px-1.5 py-0.5 rounded text-xs">email</code></li>
                   <li>The reply is sent using your configured SMTP credentials</li>
@@ -372,7 +375,7 @@ export default function DocsPage() {
               />
               <div className="p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                  <strong className="text-black">Note:</strong> Auto-reply requires SMTP to be
+                  <strong className="text-foreground">Note:</strong> Auto-reply requires SMTP to be
                   configured in your account settings. If no recipient email is found in the
                   submission, the auto-reply is silently skipped.
                 </p>
@@ -382,7 +385,7 @@ export default function DocsPage() {
 
           {/* Spam Protection */}
           <section id="spam-protection">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Spam Protection
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
@@ -401,19 +404,19 @@ export default function DocsPage() {
 
           {/* Rate Limiting */}
           <section id="rate-limiting">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Rate Limiting
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
               StaticForm automatically rate limits submissions to protect your forms from abuse.
-              The current limit is <strong className="text-black">5 submissions per IP address per form per hour</strong>.
+              The current limit is <strong className="text-foreground">5 submissions per IP address per form per hour</strong>.
               When exceeded, the endpoint returns a <code className="bg-[hsl(var(--muted))] px-1.5 py-0.5 rounded text-xs">429 Too Many Requests</code> response.
             </p>
           </section>
 
           {/* CSV Export */}
           <section id="csv-export">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               CSV Export
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
@@ -425,7 +428,7 @@ export default function DocsPage() {
 
           {/* Submit Endpoint */}
           <section id="submit-endpoint">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Submit Endpoint
             </h2>
             <div className="bg-[#0a0a0a] rounded-lg p-4 font-mono text-xs mb-4">
@@ -440,15 +443,15 @@ export default function DocsPage() {
 
           {/* Response Codes */}
           <section id="response-codes">
-            <h2 className="text-xl font-bold text-black tracking-tight mb-4">
+            <h2 className="text-xl font-bold text-foreground tracking-tight mb-4">
               Response Codes
             </h2>
             <div className="border border-[hsl(var(--border))] rounded-md overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-[hsl(var(--muted))]">
                   <tr>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-black">Code</th>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-black">Meaning</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-foreground">Code</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-foreground">Meaning</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[hsl(var(--border))]">
@@ -462,7 +465,7 @@ export default function DocsPage() {
                     { code: "500", meaning: "Internal server error" },
                   ].map((row) => (
                     <tr key={row.code}>
-                      <td className="px-4 py-3 font-mono text-xs font-semibold text-black">
+                      <td className="px-4 py-3 font-mono text-xs font-semibold text-foreground">
                         {row.code}
                       </td>
                       <td className="px-4 py-3 text-xs text-[hsl(var(--muted-foreground))]">
