@@ -46,7 +46,7 @@ export default async function DashboardPage() {
         </div>
         <Link
           href="/dashboard/forms/new"
-          className="flex items-center gap-2 bg-black text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-black/90 transition-colors"
+          className="flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black text-sm font-medium px-4 py-2 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 border border-black/10 dark:border-white/20 transition-colors"
         >
           <Plus className="w-4 h-4" />
           New Form
@@ -95,7 +95,7 @@ export default async function DashboardPage() {
             </p>
             <Link
               href="/dashboard/forms/new"
-              className="mt-4 flex items-center gap-2 bg-black text-white text-xs font-medium px-4 py-2 rounded-md hover:bg-black/90 transition-colors"
+              className="mt-4 flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black text-xs font-medium px-4 py-2 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 border border-black/10 dark:border-white/20 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               Create a form

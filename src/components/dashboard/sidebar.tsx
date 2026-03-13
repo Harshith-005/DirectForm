@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "@/app/(auth)/actions";
@@ -18,6 +19,12 @@ const navItems = [
 
 export default function Sidebar({ profile }: { profile: Profile }) {
   const pathname = usePathname();
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    await signOut();
+  }
 
   return (
     <aside className="fixed left-0 top-0 h-screen w-56 flex flex-col bg-[hsl(var(--sidebar))] border-r border-[hsl(var(--sidebar-border))]">
@@ -79,15 +86,24 @@ export default function Sidebar({ profile }: { profile: Profile }) {
           </div>
         </div>
 
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[hsl(var(--sidebar-muted))] hover:text-white hover:bg-white/10 transition-colors mt-0.5"
-          >
-            <LogOut className="w-4 h-4 shrink-0" />
-            Sign out
-          </button>
-        </form>
+        <button
+          type="button"
+          onClick={handleSignOut}
+          disabled={signingOut}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[hsl(var(--sidebar-muted))] hover:text-white hover:bg-white/10 transition-colors mt-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {signingOut ? (
+            <>
+              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" />
+              Signing out...
+            </>
+          ) : (
+            <>
+              <LogOut className="w-4 h-4 shrink-0" />
+              Sign out
+            </>
+          )}
+        </button>
       </div>
 
     </aside>

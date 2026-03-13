@@ -337,8 +337,82 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Contact Section (Dogfooding StaticForm) */}
+      <section id="feedback" className="py-24 px-6 relative border-t border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-[#060606]">
+        <div className="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          
+          <div className="flex-1 text-center lg:text-left">
+            <h2 className="text-3xl font-bold text-black dark:text-white mb-4">
+              We'd love your feedback
+            </h2>
+            <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
+              StaticForm is still growing, and your input means a lot. If you've found a bug, have a feature idea, or just want to say hi — please don't hesitate to reach out.
+            </p>
+            <div className="mt-8 flex items-center justify-center lg:justify-start gap-3 text-sm text-zinc-500 dark:text-zinc-500 font-mono">
+              <ArrowRight className="w-4 h-4 ml-2 lg:ml-0" />
+              This form is powered by StaticForm
+            </div>
+          </div>
+
+          <div className="w-full max-w-md">
+            <div className="glass-panel p-8 rounded-2xl relative shadow-xl dark:shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+              {/* Decorative blob for form */}
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/20 rounded-full blur-[60px] pointer-events-none"></div>
+              
+              <form action="https://staticform-nine.vercel.app/f/c8483a5e-b16a-4e67-aa95-c245c7ecdd31" method="POST" className="relative z-10 space-y-4">
+                <input type="hidden" name="_next" value="https://staticform-nine.vercel.app/thanks" />
+                <input type="hidden" name="_subject" value="New Feedback from StaticForm Landing Page" />
+                
+                <div className="space-y-1.5 text-left">
+                  <label htmlFor="name" className="text-sm font-medium text-black dark:text-zinc-300">Name</label>
+                  <input 
+                    type="text" 
+                    id="name"
+                    name="name" 
+                    required 
+                    placeholder="John Doe"
+                    className="w-full px-4 py-2.5 rounded-lg border border-black/10 dark:border-white/10 bg-white/50 dark:bg-black/50 text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5 text-left">
+                  <label htmlFor="email" className="text-sm font-medium text-black dark:text-zinc-300">Email</label>
+                  <input 
+                    type="email" 
+                    id="email"
+                    name="email" 
+                    required 
+                    placeholder="john@example.com"
+                    className="w-full px-4 py-2.5 rounded-lg border border-black/10 dark:border-white/10 bg-white/50 dark:bg-black/50 text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5 text-left">
+                  <label htmlFor="message" className="text-sm font-medium text-black dark:text-zinc-300">Message</label>
+                  <textarea 
+                    id="message"
+                    name="message" 
+                    required 
+                    rows={4}
+                    placeholder="I just realized, if you add..."
+                    className="w-full px-4 py-2.5 rounded-lg border border-black/10 dark:border-white/10 bg-white/50 dark:bg-black/50 text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit"
+                  className="w-full bg-black text-white dark:bg-white dark:text-black font-semibold py-2.5 rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 mt-2"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-[#030303] transition-colors">
+      <footer className="py-8 px-6 border-t border-black/5 dark:border-white/5 bg-white dark:bg-[#030303] transition-colors">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
             <div className="w-5 h-5 bg-black dark:bg-white rounded-md flex items-center justify-center">
@@ -349,7 +423,7 @@ export default function LandingPage() {
           <div className="flex gap-6 text-xs text-zinc-500">
             <Link href="/privacy" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Terms</Link>
-            <Link href="/contact" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Contact</Link>
+            <Link href="#feedback" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Contact</Link>
           </div>
           <p className="text-xs text-zinc-500 dark:text-zinc-600 font-mono">
             © {new Date().getFullYear()}

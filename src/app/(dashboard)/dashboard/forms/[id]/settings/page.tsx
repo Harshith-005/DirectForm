@@ -189,7 +189,7 @@ export default function FormSettingsPage() {
                 {domains.map((d) => (
                   <span
                     key={d}
-                    className="flex items-center gap-1.5 px-2.5 py-1 bg-black text-white text-xs rounded-md"
+                    className="flex items-center gap-1.5 px-2.5 py-1 bg-black dark:bg-white text-white dark:text-black text-xs rounded-md"
                   >
                     {d}
                     <button
@@ -235,8 +235,8 @@ export default function FormSettingsPage() {
               <button
                 type="button"
                 onClick={() => setEmailNotify(!emailNotify)}
-                className={`relative w-10 h-5 rounded-full transition-colors ${
-                  emailNotify ? "bg-black" : "bg-[hsl(var(--border))]"
+                className={`relative w-10 h-5 rounded-full transition-colors border ${
+                  emailNotify ? "bg-emerald-500 border-emerald-600" : "bg-zinc-200 dark:bg-zinc-700 border-zinc-300 dark:border-zinc-600"
                 }`}
               >
                 <span
@@ -263,7 +263,7 @@ export default function FormSettingsPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-black text-white text-sm font-medium py-2.5 px-4 rounded-md hover:bg-black/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-black dark:bg-white text-white dark:text-black text-sm font-medium py-2.5 px-4 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 border border-black/10 dark:border-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Saving..." : "Save Changes"}
           </button>
@@ -279,8 +279,8 @@ export default function FormSettingsPage() {
             <button
               type="button"
               onClick={() => setAutoReplyEnabled(!autoReplyEnabled)}
-              className={`relative w-10 h-5 rounded-full transition-colors ${
-                autoReplyEnabled ? "bg-black" : "bg-[hsl(var(--border))]"
+              className={`relative w-10 h-5 rounded-full transition-colors border ${
+                autoReplyEnabled ? "bg-emerald-500 border-emerald-600" : "bg-zinc-200 dark:bg-zinc-700 border-zinc-300 dark:border-zinc-600"
               }`}
             >
               <span
