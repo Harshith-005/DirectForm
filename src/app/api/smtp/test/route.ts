@@ -32,14 +32,14 @@ export async function POST(request: NextRequest) {
     });
 
     await transporter.sendMail({
-        from: `"StaticForm" <${smtp_from}>`,
+        from: `"DirectForm" <${smtp_from}>`,
         to: user.email!,
-      subject: "StaticForm — SMTP Test Email",
+      subject: "DirectForm — SMTP Test Email",
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
           <h2 style="color:#1E3A5F">SMTP Test Successful!</h2>
           <p>Your SMTP settings are configured correctly.</p>
-          <p>You will now receive email notifications whenever someone submits your StaticForm forms.</p>
+          <p>You will now receive email notifications whenever someone submits your DirectForm forms.</p>
           <p style="margin-top:24px;color:#888;font-size:13px">
             Sent at ${new Date().toLocaleString()}
           </p>

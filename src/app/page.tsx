@@ -1,16 +1,29 @@
+"use client";
+
 import Link from "next/link";
 import { Zap, ArrowRight, Shield, Bell, Download, Code, Cpu } from "lucide-react";
 import TypingCode from "@/components/landing/typing-code";
 import DataFlow from "@/components/landing/data-flow";
 import FrameworkTabs from "@/components/landing/framework-tabs";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { createClient } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
 
 export default function LandingPage() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data }) => {
+      setIsLoggedIn(!!data.session);
+    });
+  }, []);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "StaticForm",
-    "url": "https://staticform-nine.vercel.app",
+    "name": "DirectForm",
+    "url": "https://directform.vercel.app",
     "description": "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
@@ -35,10 +48,10 @@ export default function LandingPage() {
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-6 h-6 bg-black dark:bg-white rounded-md flex items-center justify-center group-hover:scale-105 transition-transform dark:shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-              <Zap className="w-3.5 h-3.5 text-white dark:text-black" />
+              <span className="text-white dark:text-black font-bold text-base leading-none">D</span>
             </div>
             <span className="text-black dark:text-zinc-100 font-medium text-sm tracking-tight group-hover:text-black/80 dark:group-hover:text-white transition-colors">
-              StaticForm
+              DirectForm
             </span>
           </Link>
           <div className="flex items-center gap-6">
@@ -48,18 +61,29 @@ export default function LandingPage() {
             <Link href="#features" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
               Features
             </Link>
-            {/* Swapped Docs & Sign In */}
             <Link href="/docs" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
               Docs
             </Link>
-            <Link href="/login" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
-              Sign in
-            </Link>
-            <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
-            <ThemeToggle />
-            <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              Get started
-            </Link>
+            {!isLoggedIn ? (
+              <>
+                <Link href="/login" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
+                  Sign in
+                </Link>
+                <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
+                <ThemeToggle />
+                <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                  Get started
+                </Link>
+              </>
+            ) : (
+              <>
+                <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
+                <ThemeToggle />
+                <Link href="/dashboard" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                  Dashboard →
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </nav>
@@ -164,7 +188,7 @@ export default function LandingPage() {
                 step: "02",
                 icon: Code,
                 title: "Add to your site",
-                description: "Point your HTML form's action attribute parameter to your unique StaticForm endpoint.",
+                description: "Point your HTML form's action attribute parameter to your unique DirectForm endpoint.",
               },
               {
                 step: "03",
@@ -253,7 +277,7 @@ export default function LandingPage() {
               Absolute <span className="text-indigo-600 dark:text-indigo-400">SMTP Control</span>
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed font-light text-lg">
-              Unlike generic form tools, StaticForm relies purely on your SMTP credentials.
+              Unlike generic form tools, DirectForm relies purely on your SMTP credentials.
               Notifications originate from your own trusted email—meaning unparalleled deliverability, no hidden branding, and no arbitrary sending limits.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
@@ -337,7 +361,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Contact Section (Dogfooding StaticForm) */}
+      {/* Contact Section (Dogfooding DirectForm) */}
       <section id="feedback" className="py-24 px-6 relative border-t border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-[#060606]">
         <div className="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           
@@ -346,11 +370,11 @@ export default function LandingPage() {
               We'd love your feedback
             </h2>
             <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
-              StaticForm is still growing, and your input means a lot. If you've found a bug, have a feature idea, or just want to say hi — please don't hesitate to reach out.
+              DirectForm is still growing, and your input means a lot. If you've found a bug, have a feature idea, or just want to say hi — please don't hesitate to reach out.
             </p>
             <div className="mt-8 flex items-center justify-center lg:justify-start gap-3 text-sm text-zinc-500 dark:text-zinc-500 font-mono">
               <ArrowRight className="w-4 h-4 ml-2 lg:ml-0" />
-              This form is powered by StaticForm
+              This form is powered by DirectForm
             </div>
           </div>
 
@@ -359,9 +383,9 @@ export default function LandingPage() {
               {/* Decorative blob for form */}
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/20 rounded-full blur-[60px] pointer-events-none"></div>
               
-              <form action="https://staticform-nine.vercel.app/f/c8483a5e-b16a-4e67-aa95-c245c7ecdd31" method="POST" className="relative z-10 space-y-4">
-                <input type="hidden" name="_next" value="https://staticform-nine.vercel.app/thanks" />
-                <input type="hidden" name="_subject" value="New Feedback from StaticForm Landing Page" />
+              <form action="https://directform.vercel.app/f/c8483a5e-b16a-4e67-aa95-c245c7ecdd31" method="POST" className="relative z-10 space-y-4">
+                <input type="hidden" name="_next" value="https://directform.vercel.app/thanks" />
+                <input type="hidden" name="_subject" value="New Feedback from DirectForm Landing Page" />
                 
                 <div className="space-y-1.5 text-left">
                   <label htmlFor="name" className="text-sm font-medium text-black dark:text-zinc-300">Name</label>
@@ -416,9 +440,9 @@ export default function LandingPage() {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
             <div className="w-5 h-5 bg-black dark:bg-white rounded-md flex items-center justify-center">
-              <Zap className="w-3 h-3 text-white dark:text-black" />
+              <span className="text-white dark:text-black font-bold text-xs leading-none">D</span>
             </div>
-            <span className="text-zinc-800 dark:text-zinc-300 font-medium text-xs tracking-wide">STATICFORM</span>
+            <span className="text-zinc-800 dark:text-zinc-300 font-medium text-xs tracking-wide">DIRECTFORM</span>
           </Link>
           <div className="flex gap-6 text-xs text-zinc-500">
             <Link href="/privacy" className="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors">Privacy</Link>

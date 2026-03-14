@@ -53,7 +53,7 @@ export default function ThanksPage() {
             <div className="w-4 h-4 bg-black dark:bg-white rounded-[4px] flex items-center justify-center">
               <Zap className="w-2.5 h-2.5 text-white dark:text-black" />
             </div>
-            <span className="text-black dark:text-white font-medium text-xs tracking-tight">StaticForm</span>
+            <span className="text-black dark:text-white font-medium text-xs tracking-tight">DirectForm</span>
           </Link>
         </div>
       </div>

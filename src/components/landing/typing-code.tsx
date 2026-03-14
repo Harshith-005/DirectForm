@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const lines = [
   [{ text: "<!-- Add this to your site -->", color: "#ffffff60" }],
-  [{ text: "<form ", color: "#7dd3fc" }, { text: "action", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"https://staticform.io/f/YOUR_ID"', color: "#fca5a5" }],
+  [{ text: "<form ", color: "#7dd3fc" }, { text: "action", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"https://directform.io/f/YOUR_ID"', color: "#fca5a5" }],
   [{ text: "  method", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"POST"', color: "#fca5a5" }, { text: ">", color: "#7dd3fc" }],
   [{ text: "  <input ", color: "#7dd3fc" }, { text: "type", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"hidden" ', color: "#fca5a5" }, { text: "name", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"_next" ', color: "#fca5a5" }, { text: "value", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"https://yoursite.com/thanks" ', color: "#fca5a5" }, { text: "/>", color: "#7dd3fc" }],
   [{ text: "  <input ", color: "#7dd3fc" }, { text: "name", color: "#86efac" }, { text: "=", color: "#fff" }, { text: '"email" ', color: "#fca5a5" }, { text: "/>", color: "#7dd3fc" }],

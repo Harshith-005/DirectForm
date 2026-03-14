@@ -14,37 +14,37 @@ const jbMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://staticform-nine.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://directform.vercel.app"),
   title: {
-    default: "StaticForm — Backendless Forms for Static Websites",
-    template: "%s | StaticForm",
+    default: "DirectForm — Backendless Forms for Static Websites",
+    template: "%s | DirectForm",
   },
   description: "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle. Free to use serverless form endpoints.",
   keywords: ["form backend", "static site forms", "serverless forms", "contact form API", "html forms", "Next.js forms", "email notifications"],
-  authors: [{ name: "StaticForm Team" }],
-  creator: "StaticForm",
+  authors: [{ name: "DirectForm Team" }],
+  creator: "DirectForm",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://staticform-nine.vercel.app",
-    title: "StaticForm — Backendless Forms for Static Websites",
+    url: "https://directform.vercel.app",
+    title: "DirectForm — Backendless Forms for Static Websites",
     description: "Add a working contact form to any static website in under 5 minutes without writing backend code.",
-    siteName: "StaticForm",
+    siteName: "DirectForm",
     images: [
       {
         url: "/og-image.png", // Replace with a real 1200x630 image later
         width: 1200,
         height: 630,
-        alt: "StaticForm Preview Graph",
+        alt: "DirectForm Preview Graph",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "StaticForm — Backendless Forms for Static Websites",
+    title: "DirectForm — Backendless Forms for Static Websites",
     description: "Add a working contact form to any static website in under 5 minutes.",
     images: ["/og-image.png"],
-    creator: "@staticform",
+    creator: "@directform",
   },
   robots: {
     index: true,

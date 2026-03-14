@@ -1,10 +1,10 @@
-# StaticForm
+# DirectForm
 
 **Forms for static websites.**
 
-StaticForm lets you add working contact forms to any static website in under **5 minutes** — no backend code, no servers, no hassle.
+DirectForm lets you add working contact forms to any static website in under **5 minutes** — no backend code, no servers, no hassle.
 
-Just point your HTML form to a StaticForm endpoint and submissions are automatically stored, emailed to you, and visible in a clean dashboard.
+Just point your HTML form to a DirectForm endpoint and submissions are automatically stored, emailed to you, and visible in a clean dashboard.
 
 ---
 
@@ -13,7 +13,7 @@ Just point your HTML form to a StaticForm endpoint and submissions are automatic
 This is all you need to make a form work:
 
 ```html
-<form action="https://staticform.io/f/YOUR_FORM_ID" method="POST">
+<form action="https://directform.vercel.app/f/YOUR_FORM_ID" method="POST">
   <input type="email" name="email" placeholder="Your email" required />
   <textarea name="message" placeholder="Your message" required></textarea>
   <button type="submit">Send</button>
@@ -48,7 +48,7 @@ No JavaScript required.
 
 ## Tech Stack
 
-StaticForm is built using modern developer tools:
+DirectForm is built using modern developer tools:
 
 * **Next.js** – Full-stack React framework
 * **Supabase** – Database and authentication
@@ -65,8 +65,8 @@ StaticForm is built using modern developer tools:
 Clone the repository:
 
 ```bash
-git clone https://github.com/Harshith-005/staticform
-cd staticform
+git clone https://github.com/Harshith-005/directform
+cd directform
 ```
 
 Install dependencies:

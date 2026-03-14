@@ -39,12 +39,12 @@ export default function DataFlow() {
         <div className={`w-0 h-0 border-t-4 border-b-4 border-l-4 border-transparent transition-all duration-300 ${step === 1 ? "border-l-black" : "border-l-[hsl(var(--border))]"}`} />
       </div>
 
-      {/* StaticForm API */}
+      {/* DirectForm API */}
       <div className={`flex flex-col items-center gap-2 transition-all duration-500 ${step >= 1 ? "opacity-100" : "opacity-30"}`}>
         <div className={`w-12 h-12 rounded-lg border-2 flex items-center justify-center transition-all duration-500 ${step === 1 ? "border-black bg-black text-white scale-110" : "border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))]"}`}>
           <Zap className="w-5 h-5" />
         </div>
-        <span className="text-xs text-[hsl(var(--muted-foreground))]">StaticForm</span>
+        <span className="text-xs text-[hsl(var(--muted-foreground))]">DirectForm</span>
       </div>
 
       {/* Arrow 2 */}

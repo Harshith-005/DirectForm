@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { codeToHtml } from "shiki";
 
-const ENDPOINT = "https://staticform-nine.vercel.app/f/YOUR_ID";
+const ENDPOINT = "https://directform.vercel.app/f/YOUR_ID";
 
 interface CodeBlockProps {
   code: string;

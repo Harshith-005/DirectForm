@@ -281,7 +281,12 @@ export default function NewFormPage() {
             disabled={loading}
             className="w-full bg-black dark:bg-white text-white dark:text-black text-sm font-medium py-2.5 px-4 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 border border-black/10 dark:border-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Creating..." : "Create Form →"}
+            {loading ? (
+              <span className="flex items-center justify-center gap-2">
+                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                Creating...
+              </span>
+            ) : "Create Form →"}
           </button>
         </form>
       </div>

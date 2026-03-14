@@ -38,7 +38,7 @@ export async function sendSubmissionEmail(
     .join("");
 
   await transporter.sendMail({
-    from: `"StaticForm" <${profile.smtp_from}>`,
+    from: `"DirectForm" <${profile.smtp_from}>`,
     to: profile.email,
     subject: `New submission on "${form.name}"`,
     html: `
@@ -90,7 +90,7 @@ export async function sendAutoReplyEmail(
   const body = form.auto_reply_body || "We have received your submission and will get back to you soon.";
 
   await transporter.sendMail({
-    from: `"StaticForm" <${profile.smtp_from}>`,
+    from: `"DirectForm" <${profile.smtp_from}>`,
     to: recipientEmail,
     subject,
     html: `

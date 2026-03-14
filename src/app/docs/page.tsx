@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Zap, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import DocsCodeBlock from "@/components/docs/code-block";
 import MobileDocsNav from "@/components/docs/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -13,10 +13,10 @@ export default function DocsPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-6 h-6 bg-black dark:bg-white rounded-md flex items-center justify-center group-hover:scale-105 transition-transform dark:shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-              <Zap className="w-3.5 h-3.5 text-white dark:text-black" />
+              <span className="text-white dark:text-black font-bold text-base leading-none">D</span>
             </div>
             <span className="text-foreground font-semibold text-sm tracking-tight group-hover:text-black/80 dark:group-hover:text-white transition-colors">
-              StaticForm
+              DirectForm
             </span>
           </Link>
           <div className="hidden sm:flex items-center gap-6">
@@ -120,14 +120,14 @@ export default function DocsPage() {
               Documentation
             </h1>
             <p className="text-[hsl(var(--muted-foreground))] leading-relaxed">
-              StaticForm is a form backend service that lets you add working contact forms
+              DirectForm is a form backend service that lets you add working contact forms
               to any website — static sites, React apps, Vue projects, and more —
               without writing any backend code.
             </p>
             <div className="mt-6 p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
               <p className="text-sm font-medium text-foreground mb-1">Your endpoint</p>
               <code className="text-sm font-mono text-[hsl(var(--muted-foreground))]">
-                https://staticform-nine.vercel.app/f/YOUR_FORM_ID
+                https://directform.vercel.app/f/YOUR_FORM_ID
               </code>
             </div>
           </section>
@@ -142,7 +142,7 @@ export default function DocsPage() {
                 {
                   step: "1",
                   title: "Create an account",
-                  description: "Sign up at staticform-nine.vercel.app and create your first form.",
+                  description: "Sign up at directform.vercel.app and create your first form.",
                 },
                 {
                   step: "2",
@@ -185,7 +185,7 @@ export default function DocsPage() {
               How It Works
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mb-4">
-              When a user submits your form, StaticForm processes it through the following pipeline:
+              When a user submits your form, DirectForm processes it through the following pipeline:
             </p>
             <div className="bg-[#0a0a0a] rounded-lg p-5 font-mono text-xs space-y-2">
               {[
@@ -217,7 +217,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="contact.html"
               language="html"
-              code={`<form\n  action="https://staticform-nine.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- Redirect to your custom success page -->\n  <input type="hidden" name="_next" value="https://yoursite.com/thanks" />\n\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
+              code={`<form\n  action="https://directform.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- Redirect to your custom success page -->\n  <input type="hidden" name="_next" value="https://yoursite.com/thanks" />\n\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
             />
           </section>
 
@@ -232,7 +232,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="ContactForm.jsx"
               language="jsx"
-              code={`export default function ContactForm() {\n  async function handleSubmit(e) {\n    e.preventDefault();\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://staticform-nine.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input type="email" name="email" required />\n      <textarea name="message" required />\n      <button type="submit">Send</button>\n    </form>\n  );\n}`}
+              code={`export default function ContactForm() {\n  async function handleSubmit(e) {\n    e.preventDefault();\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://directform.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input type="email" name="email" required />\n      <textarea name="message" required />\n      <button type="submit">Send</button>\n    </form>\n  );\n}`}
             />
           </section>
 
@@ -247,7 +247,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="ContactForm.vue"
               language="vue"
-              code={`<template>\n  <form @submit.prevent="handleSubmit">\n    <input type="email" name="email" required />\n    <textarea name="message" required />\n    <button type="submit">Send</button>\n  </form>\n</template>\n\n<script setup>\nasync function handleSubmit(e) {\n  const formData = new FormData(e.target);\n  await fetch(\n    "https://staticform-nine.vercel.app/f/YOUR_ID",\n    { method: "POST", body: formData }\n  );\n}\n</script>`}
+              code={`<template>\n  <form @submit.prevent="handleSubmit">\n    <input type="email" name="email" required />\n    <textarea name="message" required />\n    <button type="submit">Send</button>\n  </form>\n</template>\n\n<script setup>\nasync function handleSubmit(e) {\n  const formData = new FormData(e.target);\n  await fetch(\n    "https://directform.vercel.app/f/YOUR_ID",\n    { method: "POST", body: formData }\n  );\n}\n</script>`}
             />
           </section>
 
@@ -262,7 +262,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="ContactForm.svelte"
               language="svelte"
-              code={`<script>\n  async function handleSubmit(e) {\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://staticform-nine.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n</script>\n\n<form on:submit|preventDefault={handleSubmit}>\n  <input type="email" name="email" required />\n  <textarea name="message" required />\n  <button type="submit">Send</button>\n</form>`}
+              code={`<script>\n  async function handleSubmit(e) {\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://directform.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n</script>\n\n<form on:submit|preventDefault={handleSubmit}>\n  <input type="email" name="email" required />\n  <textarea name="message" required />\n  <button type="submit">Send</button>\n</form>`}
             />
           </section>
 
@@ -277,7 +277,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="contact.component.ts"
               language="typescript"
-              code={`import { HttpClient } from "@angular/common/http";\n\nexport class ContactComponent {\n  constructor(private http: HttpClient) {}\n\n  handleSubmit(e: Event) {\n    const formData = new FormData(\n      e.target as HTMLFormElement\n    );\n    this.http.post(\n      "https://staticform-nine.vercel.app/f/YOUR_ID",\n      formData\n    ).subscribe();\n  }\n}`}
+              code={`import { HttpClient } from "@angular/common/http";\n\nexport class ContactComponent {\n  constructor(private http: HttpClient) {}\n\n  handleSubmit(e: Event) {\n    const formData = new FormData(\n      e.target as HTMLFormElement\n    );\n    this.http.post(\n      "https://directform.vercel.app/f/YOUR_ID",\n      formData\n    ).subscribe();\n  }\n}`}
             />
           </section>
 
@@ -287,7 +287,7 @@ export default function DocsPage() {
               Reserved Fields
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
-              These fields are processed by StaticForm and stripped before storing the submission.
+              These fields are processed by DirectForm and stripped before storing the submission.
             </p>
             <div className="border border-[hsl(var(--border))] rounded-md overflow-x-auto">
               <table className="w-full text-sm">
@@ -324,7 +324,7 @@ export default function DocsPage() {
               Email Notifications
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mb-4">
-              StaticForm uses your own SMTP credentials to send email notifications.
+              DirectForm uses your own SMTP credentials to send email notifications.
               This means emails come from your own email address with no third party
               dependencies or sending limits.
             </p>
@@ -371,7 +371,7 @@ export default function DocsPage() {
               <DocsCodeBlock
                 filename="auto-reply.html"
                 language="html"
-                code={`<form\n  action="https://staticform-nine.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- This field is used as the auto-reply recipient -->\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n\n  <!-- Or use a hidden _replyto field -->\n  <input type="hidden" name="_replyto" value="user@example.com" />\n\n  <button type="submit">Send</button>\n</form>`}
+                code={`<form\n  action="https://directform.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- This field is used as the auto-reply recipient -->\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n\n  <!-- Or use a hidden _replyto field -->\n  <input type="hidden" name="_replyto" value="user@example.com" />\n\n  <button type="submit">Send</button>\n</form>`}
               />
               <div className="p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -389,7 +389,7 @@ export default function DocsPage() {
               Spam Protection
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
-              StaticForm uses Cloudflare Turnstile for spam protection. Unlike reCAPTCHA,
+              DirectForm uses Cloudflare Turnstile for spam protection. Unlike reCAPTCHA,
               Turnstile is invisible to real users and never shows annoying puzzles.
               Simply enable it in your form settings and add the Turnstile widget to your form.
             </p>
@@ -408,7 +408,7 @@ export default function DocsPage() {
               Rate Limiting
             </h2>
             <p className="text-sm text-[hsl(var(--muted-foreground))] leading-relaxed">
-              StaticForm automatically rate limits submissions to protect your forms from abuse.
+              DirectForm automatically rate limits submissions to protect your forms from abuse.
               The current limit is <strong className="text-foreground">5 submissions per IP address per form per hour</strong>.
               When exceeded, the endpoint returns a <code className="bg-[hsl(var(--muted))] px-1.5 py-0.5 rounded text-xs">429 Too Many Requests</code> response.
             </p>
@@ -433,7 +433,7 @@ export default function DocsPage() {
             </h2>
             <div className="bg-[#0a0a0a] rounded-lg p-4 font-mono text-xs mb-4">
               <span className="text-[#86efac]">POST</span>
-              <span className="text-white/60"> https://staticform-nine.vercel.app/f/</span>
+              <span className="text-white/60"> https://directform.vercel.app/f/</span>
               <span className="text-[#fca5a5]">{"{form_id}"}</span>
             </div>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">

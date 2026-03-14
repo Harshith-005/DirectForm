@@ -1,10 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import Link from "next/link";
-import { ArrowLeft, Settings, Download, Inbox } from "lucide-react";
+import { ArrowLeft, Settings, Download } from "lucide-react";
 import { Submission } from "@/types";
 import { notFound } from "next/navigation";
 import CopyButton from "@/components/dashboard/copy-button";
+import SubmissionsTable from "@/components/dashboard/submissions-table";
 
 export default async function FormSubmissionsPage({
   params,
@@ -106,75 +107,13 @@ export default async function FormSubmissionsPage({
           <h2 className="text-sm font-medium text-foreground">Submissions</h2>
         </div>
 
-        {!submissions || submissions.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <div className="w-10 h-10 rounded-full bg-[hsl(var(--muted))] flex items-center justify-center mb-3">
-              <Inbox className="w-5 h-5 text-[hsl(var(--muted-foreground))]" />
-            </div>
-            <p className="text-sm font-medium text-foreground">No submissions yet</p>
-            <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
-              Add the form endpoint to your site to start collecting submissions
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-[hsl(var(--border))]">
-                  {allFields.map((field) => (
-                    <th
-                      key={field}
-                      className="px-5 py-3 text-left text-xs font-medium text-[hsl(var(--muted-foreground))] uppercase tracking-wide"
-                    >
-                      {field}
-                    </th>
-                  ))}
-                  <th className="px-5 py-3 text-left text-xs font-medium text-[hsl(var(--muted-foreground))] uppercase tracking-wide">
-                    Date
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[hsl(var(--border))]">
-                {submissions.map((submission: Submission) => (
-                  <tr
-                    key={submission.id}
-                    className="hover:bg-[hsl(var(--muted))/30] transition-colors"
-                  >
-                    {allFields.map((field) => (
-                      <td
-                        key={field}
-                        className="px-5 py-3 text-sm text-foreground max-w-xs truncate"
-                      >
-                        {submission.data[field] || (
-                          <span className="text-[hsl(var(--muted-foreground))]">
-                            —
-                          </span>
-                        )}
-                      </td>
-                    ))}
-                    <td className="px-5 py-3 text-xs text-[hsl(var(--muted-foreground))] whitespace-nowrap">
-                      {new Date(submission.created_at).toLocaleDateString(
-                        "en-US",
-                        {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        }
-                      )}{" "}
-                      {new Date(submission.created_at).toLocaleTimeString(
-                        "en-US",
-                        {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        }
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <div className="p-4">
+          <SubmissionsTable
+            submissions={submissions || []}
+            allFields={allFields}
+            formId={id}
+          />
+        </div>
       </div>
     </div>
   );

@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   Settings,
   LogOut,
-  Zap,
 } from "lucide-react";
 
 const navItems = [
@@ -31,12 +30,12 @@ export default function Sidebar({ profile }: { profile: Profile }) {
 
       {/* Logo */}
       <div className="px-5 py-5 border-b border-[hsl(var(--sidebar-border))]">
-        <Link href="/dashboard" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <div className="w-7 h-7 bg-white rounded-md flex items-center justify-center">
-            <Zap className="w-4 h-4 text-black" />
+            <span className="text-black font-bold text-lg leading-none">D</span>
           </div>
           <span className="text-white font-semibold text-sm tracking-tight">
-            StaticForm
+            DirectForm
           </span>
         </Link>
       </div>
