@@ -52,7 +52,7 @@ DirectForm is built using modern developer tools:
 
 * **Next.js** – Full-stack React framework
 * **Supabase** – Database and authentication
-* **Resend** – Email delivery
+* **SMTP** – Email delivery
 * **Upstash Redis** – Rate limiting
 * **Cloudflare Turnstile** – Spam protection
 * **Tailwind CSS + shadcn/ui** – UI components
