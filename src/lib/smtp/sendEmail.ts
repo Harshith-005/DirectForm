@@ -64,7 +64,8 @@ export async function sendSubmissionEmail(
 export async function sendAutoReplyEmail(
   form: Form,
   profile: Profile,
-  recipientEmail: string
+  recipientEmail: string,
+  submissionData: Record<string, string>
 ) {
   // Need SMTP to send
   if (
@@ -87,8 +88,19 @@ export async function sendAutoReplyEmail(
     },
   });
 
-  const subject = form.auto_reply_subject || "Thanks for your submission!";
-  const body = form.auto_reply_body || "We have received your submission and will get back to you soon.";
+  let subject = form.auto_reply_subject || "Thanks for your submission!";
+  let body = form.auto_reply_body || "We have received your submission and will get back to you soon.";
+
+  // Replace {{variables}} with submission data
+  const replaceVars = (text: string) => {
+    return text.replace(/\{\{\s*([^}]+)\s*\}\}/g, (match, key) => {
+      const value = submissionData[key.trim()];
+      return value !== undefined ? value : match;
+    });
+  };
+
+  subject = replaceVars(subject);
+  body = replaceVars(body);
 
   await transporter.sendMail({
     from: `"DirectForm" <${profile.smtp_from}>`,

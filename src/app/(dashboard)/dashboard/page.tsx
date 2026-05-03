@@ -3,6 +3,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { FileText, Plus, ArrowRight, Inbox } from "lucide-react";
 import { Form } from "@/types";
+import AnalyticsChart from "@/components/dashboard/analytics-chart";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -31,6 +32,30 @@ export default async function DashboardPage() {
   const totalSubmissions = formsWithCounts.reduce(
     (acc, form) => acc + form.submission_count, 0
   );
+
+  // Fetch all submissions for the user's forms over the last 30 days
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  
+  const formIds = forms?.map(f => f.id) || [];
+  let chartData: { date: string; count: number }[] = [];
+  
+  if (formIds.length > 0) {
+    const { data: recentSubmissions } = await serviceClient
+      .from("submissions")
+      .select("created_at")
+      .in("form_id", formIds)
+      .gte("created_at", thirtyDaysAgo.toISOString());
+      
+    // Group by date
+    const grouped = (recentSubmissions || []).reduce((acc: Record<string, number>, sub) => {
+      const date = sub.created_at.split("T")[0];
+      acc[date] = (acc[date] || 0) + 1;
+      return acc;
+    }, {});
+    
+    chartData = Object.entries(grouped).map(([date, count]) => ({ date, count }));
+  }
 
   return (
     <div>
@@ -72,6 +97,11 @@ export default async function DashboardPage() {
             </p>
           </div>
         ))}
+      </div>
+
+      {/* Analytics Chart */}
+      <div className="mb-8">
+        <AnalyticsChart data={chartData} />
       </div>
 
       {/* Forms List */}

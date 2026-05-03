@@ -107,13 +107,39 @@ export default async function FormSubmissionsPage({
           <h2 className="text-sm font-medium text-foreground">Submissions</h2>
         </div>
 
-        <div className="p-4">
-          <SubmissionsTable
-            submissions={submissions || []}
-            allFields={allFields}
-            formId={id}
-          />
-        </div>
+        {submissions && submissions.length > 0 ? (
+          <div className="p-4">
+            <SubmissionsTable
+              submissions={submissions}
+              allFields={allFields}
+              formId={id}
+            />
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-16 px-8 text-center">
+            <div className="w-12 h-12 rounded-full bg-[hsl(var(--muted))] flex items-center justify-center mb-4">
+              <Download className="w-6 h-6 text-[hsl(var(--muted-foreground))]" />
+            </div>
+            <h3 className="text-base font-semibold text-foreground mb-2">Waiting for submissions</h3>
+            <p className="text-sm text-[hsl(var(--muted-foreground))] mb-6 max-w-md">
+              Your endpoint is live. Add this HTML to your website to start collecting form submissions instantly.
+            </p>
+            <div className="bg-[#1e1e1e] p-4 rounded-md text-left w-full max-w-lg mx-auto relative group">
+              <pre className="text-sm font-mono text-zinc-300 overflow-x-auto whitespace-pre-wrap">
+{`<form action="${process.env.NEXT_PUBLIC_APP_URL}/f/${id}" method="POST">
+  <input type="text" name="name" required />
+  <input type="email" name="email" required />
+  <button type="submit">Submit</button>
+</form>`}
+              </pre>
+              <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                <CopyButton
+                  text={`<form action="${process.env.NEXT_PUBLIC_APP_URL}/f/${id}" method="POST">\n  <input type="text" name="name" required />\n  <input type="email" name="email" required />\n  <button type="submit">Submit</button>\n</form>`}
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

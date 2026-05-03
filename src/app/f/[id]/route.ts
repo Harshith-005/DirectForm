@@ -143,7 +143,7 @@ export async function POST(
     if (form.auto_reply_enabled && profile) {
       const recipientEmail = replyTo || cleanData.email;
       if (recipientEmail) {
-        sendAutoReplyEmail(form, profile, recipientEmail).catch((err) =>
+        sendAutoReplyEmail(form, profile, recipientEmail, cleanData).catch((err) =>
           console.error("Auto-reply error:", err)
         );
       }
