@@ -17,6 +17,7 @@ export default function FormSettingsPage() {
   const [domain, setDomain] = useState("");
   const [domains, setDomains] = useState<string[]>([]);
   const [redirectUrl, setRedirectUrl] = useState("");
+  const [webhookUrl, setWebhookUrl] = useState("");
   const [emailNotify, setEmailNotify] = useState(true);
   const [autoReplyEnabled, setAutoReplyEnabled] = useState(false);
   const [autoReplySubject, setAutoReplySubject] = useState("");
@@ -40,6 +41,7 @@ export default function FormSettingsPage() {
         setName(data.name);
         setDomains(data.allowed_domains || []);
         setRedirectUrl(data.redirect_url || "");
+        setWebhookUrl(data.webhook_url || "");
         setEmailNotify(data.email_notify);
         setAutoReplyEnabled(data.auto_reply_enabled || false);
         setAutoReplySubject(data.auto_reply_subject || "");
@@ -79,6 +81,7 @@ export default function FormSettingsPage() {
         name: name.trim(),
         allowed_domains: domains,
         redirect_url: redirectUrl.trim() || null,
+        webhook_url: webhookUrl.trim() || null,
         email_notify: emailNotify,
         auto_reply_enabled: autoReplyEnabled,
         auto_reply_subject: autoReplySubject.trim() || null,
@@ -219,6 +222,20 @@ export default function FormSettingsPage() {
                 value={redirectUrl}
                 onChange={(e) => setRedirectUrl(e.target.value)}
                 placeholder="https://yoursite.com/thanks"
+                className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))]"
+              />
+            </div>
+
+            <div className="space-y-1.5 mt-4">
+              <label className="text-sm font-medium text-foreground" htmlFor="webhook">
+                Webhook URL
+              </label>
+              <input
+                id="webhook"
+                type="url"
+                value={webhookUrl}
+                onChange={(e) => setWebhookUrl(e.target.value)}
+                placeholder="https://hooks.zapier.com/..."
                 className="w-full px-3 py-2 text-sm border border-[hsl(var(--border))] rounded-md outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder:text-[hsl(var(--muted-foreground))]"
               />
             </div>

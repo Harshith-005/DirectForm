@@ -1,7 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/server";
 import { validateTurnstile } from "@/lib/turnstile/validate";
 import { rateLimit } from "@/lib/redis/rateLimit";
-import { sendSubmissionEmail, sendAutoReplyEmail } from "@/lib/resend/sendEmail";
+import { sendSubmissionEmail, sendAutoReplyEmail } from "@/lib/smtp/sendEmail";
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 
@@ -72,9 +72,21 @@ export async function POST(
     const redirectUrl =
       rawData._next || rawData._redirect || form.redirect_url || `${process.env.NEXT_PUBLIC_APP_URL}/thanks`;
     const replyTo = rawData._replyto;
+    const customSubject = rawData._subject;
+    const gotcha = rawData._gotcha;
+
+    // Honeypot check
+    if (gotcha) {
+      // It's a bot. Silently accept and return.
+      const isJsonRequest = contentType.includes("application/json");
+      if (isJsonRequest) {
+        return NextResponse.json({ success: true });
+      }
+      return NextResponse.redirect(redirectUrl, { status: 302 });
+    }
 
     // Strip reserved fields before storing
-    const { _next, _redirect, _subject, _replyto, "cf-turnstile-response": token, ...cleanData } = rawData;
+    const { _next, _redirect, _subject, _replyto, _gotcha, "cf-turnstile-response": token, ...cleanData } = rawData;
 
     // ─── 5. TURNSTILE VALIDATION ───
     if (token) {
@@ -120,7 +132,11 @@ export async function POST(
     }
 
     if (form.email_notify && profile) {
-      await sendSubmissionEmail(form, profile, cleanData);
+      try {
+        await sendSubmissionEmail(form, profile, cleanData, customSubject);
+      } catch (err) {
+        console.error("Submission email error:", err);
+      }
     }
 
     // ─── 9. AUTO-REPLY ───
@@ -133,7 +149,22 @@ export async function POST(
       }
     }
 
-    // ─── 9. RESPOND ───
+    // ─── 10. TRIGGER WEBHOOK ───
+    if (form.webhook_url) {
+      // Fire and forget
+      fetch(form.webhook_url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          form_id: form.id,
+          form_name: form.name,
+          data: cleanData,
+          created_at: new Date().toISOString()
+        })
+      }).catch(err => console.error("Webhook error:", err));
+    }
+
+    // ─── 11. RESPOND ───
     const isJsonRequest = contentType.includes("application/json");
     if (isJsonRequest) {
       return NextResponse.json({ success: true });

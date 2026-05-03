@@ -22,6 +22,7 @@ export interface Form {
   auto_reply_enabled: boolean;
   auto_reply_subject: string | null;
   auto_reply_body: string | null;
+  webhook_url: string | null;
   created_at: string;
 }
 
