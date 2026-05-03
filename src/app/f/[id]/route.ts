@@ -107,7 +107,13 @@ export async function POST(
     // ─── 6. RATE LIMITING ───
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0] || "unknown";
     const ipHash = createHash("sha256").update(ip).digest("hex");
-    const allowed = await rateLimit(ipHash, formId);
+    let allowed = true;
+    try {
+      allowed = await rateLimit(ipHash, formId);
+    } catch (err) {
+      // If Redis is unavailable, skip rate limiting but don't crash the submission
+      console.error("Rate limit check failed (Redis unavailable), skipping:", err);
+    }
 
     if (!allowed) {
       return NextResponse.json({ error: "Too many submissions" }, { status: 429 });
