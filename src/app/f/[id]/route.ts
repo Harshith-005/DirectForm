@@ -29,10 +29,11 @@ export async function POST(
     // ─── 2. CORS CHECK ───
     const hostname = origin.replace(/https?:\/\//, "").replace(/:\d+$/, "");
     const isLocalhost = hostname === "localhost" || hostname === "127.0.0.1";
+    const allowedDomains = form.allowed_domains || [];
     const isAllowed =
       isLocalhost ||
-      form.allowed_domains.length === 0 ||
-      form.allowed_domains.some((d: string) => hostname.endsWith(d));
+      allowedDomains.length === 0 ||
+      allowedDomains.some((d: string) => hostname.endsWith(d));
 
     if (!isAllowed) {
       return NextResponse.json({ error: "Domain not allowed" }, { status: 403 });
@@ -50,7 +51,14 @@ export async function POST(
     let rawData: Record<string, string> = {};
 
     if (contentType.includes("application/json")) {
-      rawData = await request.json();
+      try {
+        const bodyText = await request.text();
+        if (bodyText) {
+          rawData = JSON.parse(bodyText);
+        }
+      } catch (e) {
+        return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+      }
     } else {
       const formData = await request.formData();
       formData.forEach((value, key) => {
