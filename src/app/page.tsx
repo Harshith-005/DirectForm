@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Zap, ArrowRight, Shield, Bell, Download, Code, Cpu } from "lucide-react";
+import { Zap, ArrowRight, Shield, Bell, Download, Code, Cpu, Webhook, Mail, CornerDownRight } from "lucide-react";
 import TypingCode from "@/components/landing/typing-code";
 import DataFlow from "@/components/landing/data-flow";
 import FrameworkTabs from "@/components/landing/framework-tabs";
@@ -229,7 +229,7 @@ export default function LandingPage() {
             <p className="text-zinc-500 dark:text-zinc-400">Professional grade infrastructure for form handling.</p>
           </div>
           
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-3 gap-4">
             {[
               {
                 icon: Code,
@@ -243,13 +243,23 @@ export default function LandingPage() {
               },
               {
                 icon: Shield,
-                title: "Enterprise Anti-Spam",
-                description: "Built-in invisible bot protection stops spam in its tracks without forcing your users to click crosswalks or traffic lights.",
+                title: "Invisible Spam Protection",
+                description: "Hidden honeypot fields and Cloudflare Turnstile silently block bots — no CAPTCHAs, no crosswalks, no friction for real users.",
               },
               {
                 icon: Download,
                 title: "Complete Data Portability",
                 description: "Your data belongs to you. Download all your form submissions instantly as a CSV file anytime you need.",
+              },
+              {
+                icon: Webhook,
+                title: "Webhook Integrations",
+                description: "Connect to Zapier, Make, Slack, or any custom endpoint. Get real-time POST payloads on every submission to automate your entire workflow.",
+              },
+              {
+                icon: Mail,
+                title: "Smart Auto-Reply",
+                description: "Automatically send personalized confirmation emails to submitters. Use {{name}}, {{email}} template variables pulled directly from the form data.",
               },
             ].map((feature) => {
               const Icon = feature.icon;
@@ -273,6 +283,93 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Webhook Highlight Banner */}
+      <section className="py-20 px-6 bg-white dark:bg-[#060606] border-y border-black/5 dark:border-white/5 relative overflow-hidden transition-colors">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12 relative z-10">
+          <div className="flex-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-xs text-indigo-600 dark:text-indigo-400 mb-4 font-mono">
+              <Webhook className="w-3 h-3" />
+              Webhook Integration
+            </div>
+            <h2 className="text-3xl font-bold text-black dark:text-white tracking-tight">
+              Connect to <span className="text-indigo-600 dark:text-indigo-400">any tool</span>
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed font-light text-lg">
+              Every form submission fires a real-time POST payload to a URL of your choice. Pipe data directly into Zapier, Make, n8n, Slack, or your own backend — zero glue code needed.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {["Zapier", "Make", "n8n", "Slack", "HubSpot", "Any URL"].map((tool) => (
+                <span
+                  key={tool}
+                  className="px-4 py-1.5 bg-white dark:bg-white/[0.02] rounded-full text-xs font-mono text-zinc-700 dark:text-zinc-300 tracking-wide border border-black/10 dark:border-white/10 shadow-sm dark:shadow-none"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="w-full md:w-[360px] glass-panel rounded-xl p-6 font-mono text-sm space-y-2.5 shrink-0 dark:shadow-[0_0_40px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 relative bg-white dark:bg-transparent">
+            <div className="absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"></div>
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+              <span className="ml-2 text-xs text-zinc-500 dark:text-zinc-600">webhook payload</span>
+            </div>
+            <p><span className="text-zinc-400">{'{'}</span></p>
+            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">"form_name"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"Contact Form"</span><span className="text-zinc-400">,</span></p>
+            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">"data"</span><span className="text-zinc-500">: </span><span className="text-zinc-400">{'{'}</span></p>
+            <p className="pl-8"><span className="text-indigo-600 dark:text-indigo-400">"name"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"Jane Doe"</span><span className="text-zinc-400">,</span></p>
+            <p className="pl-8"><span className="text-indigo-600 dark:text-indigo-400">"email"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"jane@co.com"</span></p>
+            <p className="pl-4"><span className="text-zinc-400">{'}'},</span></p>
+            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">"created_at"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"2026-05-03T..."</span></p>
+            <p><span className="text-zinc-400">{'}'}</span></p>
+          </div>
+        </div>
+      </section>
+
+      {/* Auto-Reply Highlight Banner */}
+      <section className="py-20 px-6 bg-zinc-50 dark:bg-[#050505] border-b border-black/5 dark:border-white/5 relative overflow-hidden transition-colors">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
+          <div className="flex-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-xs text-emerald-600 dark:text-emerald-400 mb-4 font-mono">
+              <Mail className="w-3 h-3" />
+              Auto-Reply Emails
+            </div>
+            <h2 className="text-3xl font-bold text-black dark:text-white tracking-tight">
+              Personalized replies, <span className="text-emerald-600 dark:text-emerald-400">automatically</span>
+            </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed font-light text-lg">
+              Set up a confirmation email that goes out to every submitter instantly. Use dynamic <code className="text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono">{'{{variable}}'}</code> tags to personalize the subject line and body with their own form data.
+            </p>
+            <div className="mt-6 flex flex-col gap-2">
+              {[
+                { from: "{{name}}", to: "Jane Doe" },
+                { from: "{{email}}", to: "jane@company.com" },
+                { from: "{{message}}", to: "I love this product!" },
+              ].map((v) => (
+                <div key={v.from} className="flex items-center gap-3 text-sm">
+                  <code className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 font-mono text-indigo-600 dark:text-indigo-400 border border-black/10 dark:border-white/10">{v.from}</code>
+                  <CornerDownRight className="w-3.5 h-3.5 text-zinc-400" />
+                  <span className="text-zinc-600 dark:text-zinc-400">{v.to}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="w-full md:w-[380px] glass-panel rounded-xl p-6 shrink-0 dark:shadow-[0_0_40px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 bg-white dark:bg-transparent">
+            <div className="text-xs text-zinc-500 dark:text-zinc-600 font-mono mb-3">auto_reply_body</div>
+            <div className="bg-zinc-50 dark:bg-black/30 rounded-lg p-4 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed border border-black/5 dark:border-white/5">
+              Hi <span className="text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-500/10 px-1 rounded">{'{{name}}'}</span>,<br /><br />
+              Thanks for reaching out! We received your message and will get back to you at <span className="text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-500/10 px-1 rounded">{'{{email}}'}</span> within 24 hours.<br /><br />
+              — The Team
+            </div>
+            <div className="mt-3 flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+              Sent automatically on every submission
+            </div>
+          </div>
+        </div>
+      </section>
       {/* SMTP Highlight Banner */}
       <section className="py-20 px-6 bg-zinc-50 dark:bg-[#050505] border-y border-black/5 dark:border-white/5 relative overflow-hidden transition-colors">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
