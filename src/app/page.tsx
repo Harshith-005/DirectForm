@@ -394,7 +394,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               ) : (
-                <form action="https://directform.vercel.app/f/c8483a5e-b16a-4e67-aa95-c245c7ecdd31" method="POST" className="relative z-10 space-y-4">
+                <form action="https://directform.vercel.app/f/e0079366-f50f-4adc-86d0-fb186d07fe4e" method="POST" className="relative z-10 space-y-4">
                   <input type="hidden" name="_next" value="https://directform.vercel.app/thanks" />
                   <input type="hidden" name="_subject" value="New Feedback from DirectForm Landing Page" />
                   
