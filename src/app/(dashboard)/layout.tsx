@@ -29,8 +29,8 @@ export default async function DashboardLayout({
   return (
     <div className="flex h-screen bg-[hsl(var(--background))]">
       <Sidebar profile={profile as Profile} />
-      <main className="flex-1 ml-56 overflow-y-auto">
-        <div className="max-w-6xl mx-auto px-8 py-8">
+      <main className="flex-1 lg:ml-56 overflow-y-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 pt-16 lg:pt-8">
           {children}
         </div>
       </main>

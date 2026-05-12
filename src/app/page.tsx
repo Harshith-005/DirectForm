@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 
 export default function LandingPage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
@@ -58,11 +59,13 @@ export default function LandingPage() {
               DirectForm
             </span>
           </Link>
-          <div className="flex items-center gap-6">
-            <Link href="#how-it-works" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
+
+          {/* Desktop nav links */}
+          <div className="hidden sm:flex items-center gap-6">
+            <Link href="#how-it-works" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
               How it works
             </Link>
-            <Link href="#features" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
+            <Link href="#features" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
               Features
             </Link>
             <Link href="/docs" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
@@ -70,10 +73,10 @@ export default function LandingPage() {
             </Link>
             {!isLoggedIn ? (
               <>
-                <Link href="/login" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors hidden sm:block">
+                <Link href="/login" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
                   Sign in
                 </Link>
-                <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
+                <div className="border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
                 <ThemeToggle />
                 <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
                   Get started
@@ -81,7 +84,7 @@ export default function LandingPage() {
               </>
             ) : (
               <>
-                <div className="hidden sm:block border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
+                <div className="border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
                 <ThemeToggle />
                 <Link href="/dashboard" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
                   Dashboard →
@@ -89,7 +92,43 @@ export default function LandingPage() {
               </>
             )}
           </div>
+
+          {/* Mobile: theme toggle + hamburger */}
+          <div className="flex sm:hidden items-center gap-3">
+            <ThemeToggle />
+            <button
+              id="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+              className="p-1.5 rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            >
+              <svg className="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                  d={mobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                />
+              </svg>
+            </button>
+          </div>
         </div>
+
+        {/* Mobile menu dropdown */}
+        {mobileMenuOpen && (
+          <div className="sm:hidden border-t border-black/5 dark:border-white/5 bg-white/95 dark:bg-[#030303]/95 backdrop-blur-xl">
+            <div className="flex flex-col px-6 py-4 gap-4">
+              <Link href="#how-it-works" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>How it works</Link>
+              <Link href="#features" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>Features</Link>
+              <Link href="/docs" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>Docs</Link>
+              {!isLoggedIn ? (
+                <>
+                  <Link href="/login" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>Sign in</Link>
+                  <Link href="/signup" className="w-full text-center bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-2 rounded-md" onClick={() => setMobileMenuOpen(false)}>Get started</Link>
+                </>
+              ) : (
+                <Link href="/dashboard" className="w-full text-center bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-2 rounded-md" onClick={() => setMobileMenuOpen(false)}>Dashboard →</Link>
+              )}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero */}
@@ -110,7 +149,7 @@ export default function LandingPage() {
             Free to use — completely serverless
           </div>
 
-          <h1 className="text-6xl sm:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
             <span className="text-gradient">Backendless forms for</span>
             <br />
             <span className="text-black dark:text-white dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]">static websites.</span>
@@ -121,24 +160,24 @@ export default function LandingPage() {
             No backend code, no servers, no hassle.
           </p>
 
-          <div className="flex items-center justify-center gap-4 mt-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 px-4">
             <Link
               href="/signup"
-              className="group flex items-center gap-2 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold px-8 py-3 rounded-md hover:bg-black/90 dark:hover:bg-zinc-100 transition dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="group w-full sm:w-auto flex items-center justify-center gap-2 bg-black text-white dark:bg-white dark:text-black text-sm font-semibold px-8 py-3 rounded-md hover:bg-black/90 dark:hover:bg-zinc-100 transition dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               Start for free
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <Link
               href="#how-it-works"
-              className="flex items-center gap-2 text-sm font-medium px-8 py-3 rounded-md border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 text-sm font-medium px-8 py-3 rounded-md border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors"
             >
               See how it works
             </Link>
           </div>
 
           {/* Data flow in hero */}
-          <div className="mt-20 mb-8 max-w-3xl mx-auto glass-panel rounded-2xl p-4 sm:p-8">
+          <div className="mt-20 mb-8 max-w-3xl mx-auto glass-panel rounded-2xl p-4 sm:p-8 overflow-x-auto">
             <DataFlow />
           </div>
         </div>
@@ -180,7 +219,7 @@ export default function LandingPage() {
           <h2 className="text-3xl sm:text-4xl font-bold text-black dark:text-white tracking-tight text-center mb-16">
             Up and running in <span className="text-indigo-600 dark:text-indigo-400">3 steps</span>
           </h2>
-          <div className="grid sm:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 step: "01",
@@ -229,7 +268,7 @@ export default function LandingPage() {
             <p className="text-zinc-500 dark:text-zinc-400">Professional grade infrastructure for form handling.</p>
           </div>
           
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               {
                 icon: Code,
