@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   keywords: ["form backend", "static site forms", "serverless forms", "contact form API", "html forms", "Next.js forms", "email notifications"],
   authors: [{ name: "DirectForm Team" }],
   creator: "DirectForm",
+  alternates: {
+    canonical: "https://directform.vercel.app",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -30,20 +33,11 @@ export const metadata: Metadata = {
     title: "DirectForm — Backendless Forms for Static Websites",
     description: "Add a working contact form to any static website in under 5 minutes without writing backend code.",
     siteName: "DirectForm",
-    images: [
-      {
-        url: "/og-image.png", // Replace with a real 1200x630 image later
-        width: 1200,
-        height: 630,
-        alt: "DirectForm Preview Graph",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "DirectForm — Backendless Forms for Static Websites",
     description: "Add a working contact form to any static website in under 5 minutes.",
-    images: ["/og-image.png"],
     creator: "@directform",
   },
   robots: {

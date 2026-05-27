@@ -1,44 +1,27 @@
-"use client";
-
 import Link from "next/link";
 import { Zap, ArrowRight, Shield, Bell, Download, Code, Cpu, Webhook, Mail, CornerDownRight } from "lucide-react";
 import TypingCode from "@/components/landing/typing-code";
 import DataFlow from "@/components/landing/data-flow";
 import FrameworkTabs from "@/components/landing/framework-tabs";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { createClient } from "@/lib/supabase/client";
-import { useEffect, useState } from "react";
+import NavBar from "@/components/landing/nav-bar";
+import FeedbackForm from "@/components/landing/feedback-form";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DirectForm",
+  "url": "https://directform.vercel.app",
+  "description": "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+};
 
 export default function LandingPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userEmail, setUserEmail] = useState("");
-  const [isLoadingAuth, setIsLoadingAuth] = useState(true);
-
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getSession().then(({ data }) => {
-      setIsLoggedIn(!!data.session);
-      setUserEmail(data.session?.user?.email || "");
-      setIsLoadingAuth(false);
-    });
-  }, []);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "DirectForm",
-    "url": "https://directform.vercel.app",
-    "description": "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle.",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  };
-
   return (
     <div className="min-h-screen relative selection:bg-purple-500/30">
       <script
@@ -48,88 +31,8 @@ export default function LandingPage() {
       {/* Global Noise Overlay */}
       <div className="fixed inset-0 bg-noise z-50 pointer-events-none"></div>
 
-      {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-[#030303]/60 backdrop-blur-xl border-b border-black/5 dark:border-white/5">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-6 h-6 bg-black dark:bg-white rounded-md flex items-center justify-center group-hover:scale-105 transition-transform dark:shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-              <span className="text-white dark:text-black font-bold text-base leading-none">D</span>
-            </div>
-            <span className="text-black dark:text-zinc-100 font-medium text-sm tracking-tight group-hover:text-black/80 dark:group-hover:text-white transition-colors">
-              DirectForm
-            </span>
-          </Link>
-
-          {/* Desktop nav links */}
-          <div className="hidden sm:flex items-center gap-6">
-            <Link href="#how-it-works" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
-              How it works
-            </Link>
-            <Link href="#features" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
-              Features
-            </Link>
-            <Link href="/docs" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
-              Docs
-            </Link>
-            {!isLoggedIn ? (
-              <>
-                <Link href="/login" className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">
-                  Sign in
-                </Link>
-                <div className="border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
-                <ThemeToggle />
-                <Link href="/signup" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                  Get started
-                </Link>
-              </>
-            ) : (
-              <>
-                <div className="border-l border-zinc-200 dark:border-white/10 h-4 mx-2"></div>
-                <ThemeToggle />
-                <Link href="/dashboard" className="bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-1.5 rounded-md hover:bg-black/90 dark:hover:bg-zinc-200 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                  Dashboard →
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile: theme toggle + hamburger */}
-          <div className="flex sm:hidden items-center gap-3">
-            <ThemeToggle />
-            <button
-              id="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-              className="p-1.5 rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-            >
-              <svg className="w-5 h-5 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                  d={mobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile menu dropdown */}
-        {mobileMenuOpen && (
-          <div className="sm:hidden border-t border-black/5 dark:border-white/5 bg-white/95 dark:bg-[#030303]/95 backdrop-blur-xl">
-            <div className="flex flex-col px-6 py-4 gap-4">
-              <Link href="#how-it-works" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>How it works</Link>
-              <Link href="#features" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>Features</Link>
-              <Link href="/docs" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>Docs</Link>
-              {!isLoggedIn ? (
-                <>
-                  <Link href="/login" className="text-sm text-zinc-600 dark:text-zinc-300" onClick={() => setMobileMenuOpen(false)}>Sign in</Link>
-                  <Link href="/signup" className="w-full text-center bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-2 rounded-md" onClick={() => setMobileMenuOpen(false)}>Get started</Link>
-                </>
-              ) : (
-                <Link href="/dashboard" className="w-full text-center bg-black text-white dark:bg-white dark:text-black text-sm font-medium px-4 py-2 rounded-md" onClick={() => setMobileMenuOpen(false)}>Dashboard →</Link>
-              )}
-            </div>
-          </div>
-        )}
-      </nav>
+      {/* Nav (Client Component) */}
+      <NavBar />
 
       {/* Hero */}
       <section className="pt-36 pb-20 px-6 relative overflow-hidden">
@@ -187,7 +90,7 @@ export default function LandingPage() {
       <section className="pb-16 px-6 relative z-10">
         <div className="max-w-3xl mx-auto">
           <p className="text-center text-xs text-indigo-600 dark:text-indigo-400/80 mb-6 font-mono uppercase tracking-[0.2em]">
-            // That's all the code you need
+            {"//"} That&apos;s all the code you need
           </p>
           <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
             <TypingCode />
@@ -199,7 +102,7 @@ export default function LandingPage() {
       <section className="pb-24 px-6 relative z-10 border-b border-black/5 dark:border-white/5">
         <div className="max-w-3xl mx-auto">
           <p className="text-center text-xs text-indigo-600 dark:text-indigo-400/80 mb-6 font-mono uppercase tracking-[0.2em]">
-            // Works with any framework
+            {"//"} Works with any framework
           </p>
           <div className="glass-panel p-2 rounded-xl">
             <FrameworkTabs />
@@ -355,14 +258,14 @@ export default function LandingPage() {
               <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
               <span className="ml-2 text-xs text-zinc-500 dark:text-zinc-600">webhook payload</span>
             </div>
-            <p><span className="text-zinc-400">{'{'}</span></p>
-            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">"form_name"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"Contact Form"</span><span className="text-zinc-400">,</span></p>
-            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">"data"</span><span className="text-zinc-500">: </span><span className="text-zinc-400">{'{'}</span></p>
-            <p className="pl-8"><span className="text-indigo-600 dark:text-indigo-400">"name"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"Jane Doe"</span><span className="text-zinc-400">,</span></p>
-            <p className="pl-8"><span className="text-indigo-600 dark:text-indigo-400">"email"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"jane@co.com"</span></p>
-            <p className="pl-4"><span className="text-zinc-400">{'}'},</span></p>
-            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">"created_at"</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">"2026-05-03T..."</span></p>
-            <p><span className="text-zinc-400">{'}'}</span></p>
+            <p><span className="text-zinc-400">{"{"}</span></p>
+            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">&quot;form_name&quot;</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">&quot;Contact Form&quot;</span><span className="text-zinc-400">,</span></p>
+            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">&quot;data&quot;</span><span className="text-zinc-500">: </span><span className="text-zinc-400">{"{"}</span></p>
+            <p className="pl-8"><span className="text-indigo-600 dark:text-indigo-400">&quot;name&quot;</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">&quot;Jane Doe&quot;</span><span className="text-zinc-400">,</span></p>
+            <p className="pl-8"><span className="text-indigo-600 dark:text-indigo-400">&quot;email&quot;</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">&quot;jane@co.com&quot;</span></p>
+            <p className="pl-4"><span className="text-zinc-400">{"}"},</span></p>
+            <p className="pl-4"><span className="text-indigo-600 dark:text-indigo-400">&quot;created_at&quot;</span><span className="text-zinc-500">: </span><span className="text-emerald-600 dark:text-emerald-300">&quot;2026-05-03T...&quot;</span></p>
+            <p><span className="text-zinc-400">{"}"}</span></p>
           </div>
         </div>
       </section>
@@ -379,7 +282,7 @@ export default function LandingPage() {
               Personalized replies, <span className="text-emerald-600 dark:text-emerald-400">automatically</span>
             </h2>
             <p className="text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed font-light text-lg">
-              Set up a confirmation email that goes out to every submitter instantly. Use dynamic <code className="text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono">{'{{variable}}'}</code> tags to personalize the subject line and body with their own form data.
+              Set up a confirmation email that goes out to every submitter instantly. Use dynamic <code className="text-xs px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono">{"{{variable}}"}</code> tags to personalize the subject line and body with their own form data.
             </p>
             <div className="mt-6 flex flex-col gap-2">
               {[
@@ -398,8 +301,8 @@ export default function LandingPage() {
           <div className="w-full md:w-[380px] glass-panel rounded-xl p-6 shrink-0 dark:shadow-[0_0_40px_rgba(0,0,0,0.8)] border border-black/10 dark:border-white/10 bg-white dark:bg-transparent">
             <div className="text-xs text-zinc-500 dark:text-zinc-600 font-mono mb-3">auto_reply_body</div>
             <div className="bg-zinc-50 dark:bg-black/30 rounded-lg p-4 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed border border-black/5 dark:border-white/5">
-              Hi <span className="text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-500/10 px-1 rounded">{'{{name}}'}</span>,<br /><br />
-              Thanks for reaching out! We received your message and will get back to you at <span className="text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-500/10 px-1 rounded">{'{{email}}'}</span> within 24 hours.<br /><br />
+              Hi <span className="text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-500/10 px-1 rounded">{"{{name}}"}</span>,<br /><br />
+              Thanks for reaching out! We received your message and will get back to you at <span className="text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-500/10 px-1 rounded">{"{{email}}"}</span> within 24 hours.<br /><br />
               — The Team
             </div>
             <div className="mt-3 flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
@@ -507,10 +410,10 @@ export default function LandingPage() {
           
           <div className="flex-1 text-center lg:text-left">
             <h2 className="text-3xl font-bold text-black dark:text-white mb-4">
-              We'd love your feedback
+              We&apos;d love your feedback
             </h2>
             <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
-              DirectForm is still growing, and your input means a lot. If you've found a bug, have a feature idea, or just want to say hi — please don't hesitate to reach out.
+              DirectForm is still growing, and your input means a lot. If you&apos;ve found a bug, have a feature idea, or just want to say hi — please don&apos;t hesitate to reach out.
             </p>
             <div className="mt-8 flex items-center justify-center lg:justify-start gap-3 text-sm text-zinc-500 dark:text-zinc-500 font-mono">
               <ArrowRight className="w-4 h-4 ml-2 lg:ml-0" />
@@ -523,83 +426,8 @@ export default function LandingPage() {
               {/* Decorative blob for form */}
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/20 rounded-full blur-[60px] pointer-events-none"></div>
               
-              {isLoadingAuth ? (
-                <div className="relative z-10 space-y-4">
-                  <div className="flex items-center justify-center py-12">
-                    <span className="w-6 h-6 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
-                  </div>
-                </div>
-              ) : (
-                <form action="https://directform.vercel.app/f/e0079366-f50f-4adc-86d0-fb186d07fe4e" method="POST" className="relative z-10 space-y-4">
-                  <input type="hidden" name="_next" value="https://directform.vercel.app/thanks" />
-                  <input type="hidden" name="_subject" value="New Feedback from DirectForm Landing Page" />
-                  
-                  <div className="space-y-1.5 text-left">
-                    <label htmlFor="name" className="text-sm font-medium text-black dark:text-zinc-300">Name</label>
-                    <input 
-                      type="text" 
-                      id="name"
-                      name="name" 
-                      required 
-                      placeholder="John Doe"
-                      className="w-full px-4 py-2.5 rounded-lg border border-black/10 dark:border-white/10 bg-white/50 dark:bg-black/50 text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 text-left">
-                    <label htmlFor="email" className="text-sm font-medium text-black dark:text-zinc-300 flex items-center justify-between">
-                      Email
-                      {isLoggedIn && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-black/5 dark:bg-white/10 text-zinc-500">Auto-filled</span>
-                      )}
-                    </label>
-                    {isLoggedIn ? (
-                      <>
-                        <input 
-                          type="email" 
-                          id="email"
-                          name="email" 
-                          required 
-                          readOnly
-                          value={userEmail}
-                          className="w-full px-4 py-2.5 rounded-lg border border-transparent bg-black/5 dark:bg-white/5 text-zinc-500 dark:text-zinc-400 text-sm cursor-not-allowed focus:outline-none transition-all"
-                        />
-                        <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
-                          Using your account email
-                        </p>
-                      </>
-                    ) : (
-                      <input 
-                        type="email" 
-                        id="email"
-                        name="email" 
-                        required 
-                        placeholder="john@example.com"
-                        className="w-full px-4 py-2.5 rounded-lg border border-black/10 dark:border-white/10 bg-white/50 dark:bg-black/50 text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-                      />
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5 text-left">
-                    <label htmlFor="message" className="text-sm font-medium text-black dark:text-zinc-300">Message</label>
-                    <textarea 
-                      id="message"
-                      name="message" 
-                      required 
-                      rows={4}
-                      placeholder="I've noticed that..."
-                      className="w-full px-4 py-2.5 rounded-lg border border-black/10 dark:border-white/10 bg-white/50 dark:bg-black/50 text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"
-                    ></textarea>
-                  </div>
-
-                  <button 
-                    type="submit"
-                    className="w-full bg-black text-white dark:bg-white dark:text-black font-semibold py-2.5 rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 mt-2"
-                  >
-                    Send Message
-                  </button>
-                </form>
-              )}
+              {/* Feedback Form (Client Component) */}
+              <FeedbackForm />
             </div>
           </div>
         </div>
