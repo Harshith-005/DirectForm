@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { codeToHtml } from "shiki";
 
-const ENDPOINT = "https://directform.vercel.app/f/YOUR_ID";
+const ENDPOINT = "https://directform.dev/f/YOUR_ID";
 
 const frameworks = [
   {

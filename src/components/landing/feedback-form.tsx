@@ -28,8 +28,8 @@ export default function FeedbackForm() {
   }
 
   return (
-    <form action="https://directform.vercel.app/f/e0079366-f50f-4adc-86d0-fb186d07fe4e" method="POST" className="relative z-10 space-y-4">
-      <input type="hidden" name="_next" value="https://directform.vercel.app/thanks" />
+    <form action="https://directform.dev/f/e0079366-f50f-4adc-86d0-fb186d07fe4e" method="POST" className="relative z-10 space-y-4">
+      <input type="hidden" name="_next" value="https://directform.dev/thanks" />
       <input type="hidden" name="_subject" value="New Feedback from DirectForm Landing Page" />
       
       <div className="space-y-1.5 text-left">

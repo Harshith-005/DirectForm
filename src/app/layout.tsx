@@ -14,7 +14,7 @@ const jbMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://directform.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://directform.dev"),
   title: {
     default: "DirectForm — Backendless Forms for Static Websites",
     template: "%s | DirectForm",
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
   authors: [{ name: "DirectForm Team" }],
   creator: "DirectForm",
   alternates: {
-    canonical: "https://directform.vercel.app",
+    canonical: "https://directform.dev",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://directform.vercel.app",
+    url: "https://directform.dev",
     title: "DirectForm — Backendless Forms for Static Websites",
     description: "Add a working contact form to any static website in under 5 minutes without writing backend code.",
     siteName: "DirectForm",

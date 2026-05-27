@@ -10,7 +10,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "DirectForm",
-  "url": "https://directform.vercel.app",
+  "url": "https://directform.dev",
   "description": "Add a working contact form to any static website in under 5 minutes. No backend code, no servers, no hassle.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "All",

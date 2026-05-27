@@ -127,7 +127,7 @@ export default function DocsPage() {
             <div className="mt-6 p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
               <p className="text-sm font-medium text-foreground mb-1">Your endpoint</p>
               <code className="text-sm font-mono text-[hsl(var(--muted-foreground))]">
-                https://directform.vercel.app/f/YOUR_FORM_ID
+                https://directform.dev/f/YOUR_FORM_ID
               </code>
             </div>
           </section>
@@ -142,7 +142,7 @@ export default function DocsPage() {
                 {
                   step: "1",
                   title: "Create an account",
-                  description: "Sign up at directform.vercel.app and create your first form.",
+                  description: "Sign up at directform.dev and create your first form.",
                 },
                 {
                   step: "2",
@@ -217,7 +217,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="contact.html"
               language="html"
-              code={`<form\n  action="https://directform.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- Redirect to your custom success page -->\n  <input type="hidden" name="_next" value="https://yoursite.com/thanks" />\n\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
+              code={`<form\n  action="https://directform.dev/f/YOUR_ID"\n  method="POST"\n>\n  <!-- Redirect to your custom success page -->\n  <input type="hidden" name="_next" value="https://yoursite.com/thanks" />\n\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n  <button type="submit">Send</button>\n</form>`}
             />
           </section>
 
@@ -232,7 +232,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="ContactForm.jsx"
               language="jsx"
-              code={`export default function ContactForm() {\n  async function handleSubmit(e) {\n    e.preventDefault();\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://directform.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input type="email" name="email" required />\n      <textarea name="message" required />\n      <button type="submit">Send</button>\n    </form>\n  );\n}`}
+              code={`export default function ContactForm() {\n  async function handleSubmit(e) {\n    e.preventDefault();\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://directform.dev/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input type="email" name="email" required />\n      <textarea name="message" required />\n      <button type="submit">Send</button>\n    </form>\n  );\n}`}
             />
           </section>
 
@@ -247,7 +247,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="ContactForm.vue"
               language="vue"
-              code={`<template>\n  <form @submit.prevent="handleSubmit">\n    <input type="email" name="email" required />\n    <textarea name="message" required />\n    <button type="submit">Send</button>\n  </form>\n</template>\n\n<script setup>\nasync function handleSubmit(e) {\n  const formData = new FormData(e.target);\n  await fetch(\n    "https://directform.vercel.app/f/YOUR_ID",\n    { method: "POST", body: formData }\n  );\n}\n</script>`}
+              code={`<template>\n  <form @submit.prevent="handleSubmit">\n    <input type="email" name="email" required />\n    <textarea name="message" required />\n    <button type="submit">Send</button>\n  </form>\n</template>\n\n<script setup>\nasync function handleSubmit(e) {\n  const formData = new FormData(e.target);\n  await fetch(\n    "https://directform.dev/f/YOUR_ID",\n    { method: "POST", body: formData }\n  );\n}\n</script>`}
             />
           </section>
 
@@ -262,7 +262,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="ContactForm.svelte"
               language="svelte"
-              code={`<script>\n  async function handleSubmit(e) {\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://directform.vercel.app/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n</script>\n\n<form on:submit|preventDefault={handleSubmit}>\n  <input type="email" name="email" required />\n  <textarea name="message" required />\n  <button type="submit">Send</button>\n</form>`}
+              code={`<script>\n  async function handleSubmit(e) {\n    const formData = new FormData(e.target);\n    await fetch(\n      "https://directform.dev/f/YOUR_ID",\n      { method: "POST", body: formData }\n    );\n  }\n</script>\n\n<form on:submit|preventDefault={handleSubmit}>\n  <input type="email" name="email" required />\n  <textarea name="message" required />\n  <button type="submit">Send</button>\n</form>`}
             />
           </section>
 
@@ -277,7 +277,7 @@ export default function DocsPage() {
             <DocsCodeBlock
               filename="contact.component.ts"
               language="typescript"
-              code={`import { HttpClient } from "@angular/common/http";\n\nexport class ContactComponent {\n  constructor(private http: HttpClient) {}\n\n  handleSubmit(e: Event) {\n    const formData = new FormData(\n      e.target as HTMLFormElement\n    );\n    this.http.post(\n      "https://directform.vercel.app/f/YOUR_ID",\n      formData\n    ).subscribe();\n  }\n}`}
+              code={`import { HttpClient } from "@angular/common/http";\n\nexport class ContactComponent {\n  constructor(private http: HttpClient) {}\n\n  handleSubmit(e: Event) {\n    const formData = new FormData(\n      e.target as HTMLFormElement\n    );\n    this.http.post(\n      "https://directform.dev/f/YOUR_ID",\n      formData\n    ).subscribe();\n  }\n}`}
             />
           </section>
 
@@ -371,7 +371,7 @@ export default function DocsPage() {
               <DocsCodeBlock
                 filename="auto-reply.html"
                 language="html"
-                code={`<form\n  action="https://directform.vercel.app/f/YOUR_ID"\n  method="POST"\n>\n  <!-- This field is used as the auto-reply recipient -->\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n\n  <!-- Or use a hidden _replyto field -->\n  <input type="hidden" name="_replyto" value="user@example.com" />\n\n  <button type="submit">Send</button>\n</form>`}
+                code={`<form\n  action="https://directform.dev/f/YOUR_ID"\n  method="POST"\n>\n  <!-- This field is used as the auto-reply recipient -->\n  <input type="email" name="email" required />\n  <textarea name="message" required></textarea>\n\n  <!-- Or use a hidden _replyto field -->\n  <input type="hidden" name="_replyto" value="user@example.com" />\n\n  <button type="submit">Send</button>\n</form>`}
               />
               <div className="p-4 bg-[hsl(var(--muted))] rounded-md border border-[hsl(var(--border))]">
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -433,7 +433,7 @@ export default function DocsPage() {
             </h2>
             <div className="bg-[#0a0a0a] rounded-lg p-4 font-mono text-xs mb-4">
               <span className="text-[#86efac]">POST</span>
-              <span className="text-white/60"> https://directform.vercel.app/f/</span>
+              <span className="text-white/60"> https://directform.dev/f/</span>
               <span className="text-[#fca5a5]">{"{form_id}"}</span>
             </div>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">
