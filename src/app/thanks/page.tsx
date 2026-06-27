@@ -1,8 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { CheckCircle2, Zap } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-export default function ThanksPage() {
+function ThanksContent() {
+  const searchParams = useSearchParams();
+  const returnUrl = searchParams.get("return") || "/";
+
   return (
     <div className="min-h-screen relative flex items-center justify-center selection:bg-purple-500/30">
       
@@ -39,12 +46,12 @@ export default function ThanksPage() {
             Thanks for reaching out. We have successfully recorded your submission and will be in touch shortly.
           </p>
 
-          <Link
-            href="/"
+          <a
+            href={returnUrl}
             className="inline-flex w-full items-center justify-center bg-black text-white dark:bg-white dark:text-black text-sm font-semibold px-6 py-3 rounded-xl hover:bg-black/90 dark:hover:bg-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
           >
             Return to website
-          </Link>
+          </a>
         </div>
 
         <div className="mt-8 text-center flex items-center justify-center gap-2">
@@ -58,5 +65,13 @@ export default function ThanksPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ThanksPage() {
+  return (
+    <Suspense>
+      <ThanksContent />
+    </Suspense>
   );
 }

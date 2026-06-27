@@ -1,0 +1,680 @@
+// ICT Smart Money Reversal (SMR) Indicator
+// Strategy by @some_icy_tea - Converted by Antigravity
+
+//@version=5
+indicator("ICT Smart Money Reversal (SMR)", overlay=true, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
+
+// =====================================================================
+// INPUTS
+// =====================================================================
+
+grpStructure = "Market Structure"
+pivotLen     = input.int(5, "Pivot Lookback Length", minval=2, maxval=15, group=grpStructure, tooltip="Bars left/right to confirm swing. Use 5 for 3-5min scalping.")
+showMSS      = input.bool(true, "Show MSS", group=grpStructure)
+showBOS      = input.bool(false, "Show BOS", group=grpStructure)
+
+grpLiq       = "Liquidity"
+showEQHL     = input.bool(true, "Show Equal Highs/Lows", group=grpLiq)
+eqThreshold  = input.float(0.03, "EQ Tolerance (%)", step=0.005, minval=0.001, maxval=1.0, group=grpLiq)
+showSweep    = input.bool(true, "Show Liquidity Sweeps", group=grpLiq)
+sweepWickOnly = input.bool(true, "Sweep Must Be Wick", group=grpLiq)
+sweepCooldown = input.int(5, "Sweep Cooldown (bars)", minval=1, maxval=30, group=grpLiq, tooltip="Minimum bars between sweep signals to reduce noise.")
+
+grpOB        = "Order Blocks"
+showOB       = input.bool(true, "Show Order Blocks", group=grpOB)
+obMitigate   = input.bool(true, "Hide Mitigated OBs", group=grpOB)
+obColor_bull = input.color(color.new(#089981, 75), "Bullish OB", group=grpOB)
+obColor_bear = input.color(color.new(#f23645, 75), "Bearish OB", group=grpOB)
+
+grpFVG       = "Fair Value Gaps"
+showFVG      = input.bool(true, "Show FVGs", group=grpFVG)
+fvgMitigate  = input.bool(true, "Hide Mitigated FVGs", group=grpFVG)
+showIFVG     = input.bool(true, "Show Inverse FVGs", group=grpFVG)
+fvgColor_bull = input.color(color.new(#089981, 80), "Bullish FVG", group=grpFVG)
+fvgColor_bear = input.color(color.new(#f23645, 80), "Bearish FVG", group=grpFVG)
+
+grpBreaker    = "Breaker Blocks"
+showBreaker   = input.bool(true, "Show Breakers", group=grpBreaker)
+breakerColor_bull = input.color(color.new(#787b86, 75), "Bullish Breaker", group=grpBreaker)
+breakerColor_bear = input.color(color.new(#787b86, 75), "Bearish Breaker", group=grpBreaker)
+
+grpSMR        = "Smart Money Reversal"
+showSMR       = input.bool(true, "Show SMR Signals", group=grpSMR)
+smrLookback   = input.int(15, "Max bars: sweep to MSS", minval=3, maxval=50, group=grpSMR)
+
+grpSession    = "Sessions (Visual Only)"
+showLondon    = input.bool(false, "London Session", group=grpSession)
+showNY        = input.bool(false, "New York Session", group=grpSession)
+londonSess    = input.session("0300-1200", "London", group=grpSession)
+nySess        = input.session("0930-1600", "New York", group=grpSession)
+sessTZ        = input.string("America/New_York", "Timezone", group=grpSession, options=["America/New_York", "Europe/London", "Asia/Kolkata", "Asia/Tokyo", "GMT"])
+
+grpDisplay    = "Display"
+maxZones      = input.int(20, "Max Active Zones", minval=5, maxval=50, group=grpDisplay)
+showDashboard = input.bool(true, "Show Dashboard", group=grpDisplay)
+
+
+// =====================================================================
+// CORE VARIABLES
+// =====================================================================
+
+atrVal = ta.atr(14)
+
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+
+var float[] swingHighs    = array.new_float(0)
+var int[]   swingHighBars = array.new_int(0)
+var float[] swingLows     = array.new_float(0)
+var int[]   swingLowBars  = array.new_int(0)
+
+int maxPivots = 30
+
+if not na(ph)
+    array.push(swingHighs, ph)
+    array.push(swingHighBars, bar_index[pivotLen])
+    if array.size(swingHighs) > maxPivots
+        array.shift(swingHighs)
+        array.shift(swingHighBars)
+
+if not na(pl)
+    array.push(swingLows, pl)
+    array.push(swingLowBars, bar_index[pivotLen])
+    if array.size(swingLows) > maxPivots
+        array.shift(swingLows)
+        array.shift(swingLowBars)
+
+var float lastSwingHigh = na
+var float lastSwingLow  = na
+var int   lastSHBar     = na
+var int   lastSLBar     = na
+
+if not na(ph)
+    lastSwingHigh := ph
+    lastSHBar     := bar_index[pivotLen]
+if not na(pl)
+    lastSwingLow  := pl
+    lastSLBar     := bar_index[pivotLen]
+
+var int trend = 0
+
+
+// =====================================================================
+// EQUAL HIGHS / EQUAL LOWS
+// =====================================================================
+
+var line[] eqhLines = array.new_line(0)
+var line[] eqlLines = array.new_line(0)
+var float[] eqhLevels = array.new_float(0)
+var float[] eqlLevels = array.new_float(0)
+var int[] eqhBars = array.new_int(0)
+var int[] eqlBars = array.new_int(0)
+var label[] eqhLabels = array.new_label(0)
+var label[] eqlLabels = array.new_label(0)
+
+if showEQHL and not na(ph) and array.size(swingHighs) >= 2
+    for i = 0 to array.size(swingHighs) - 2
+        float prevHigh = array.get(swingHighs, i)
+        if math.abs(ph - prevHigh) / prevHigh * 100 < eqThreshold
+            int prevBar = array.get(swingHighBars, i)
+            float eqLevel = math.avg(ph, prevHigh)
+            line eqLine = line.new(prevBar, eqLevel, bar_index, eqLevel, color=color.new(#f23645, 30), style=line.style_dashed, width=1)
+            label eqLbl = label.new(bar_index, eqLevel, "BSL", color=color.new(#f23645, 20), textcolor=color.white, style=label.style_label_down, size=size.tiny)
+            array.push(eqhLines, eqLine)
+            array.push(eqhLevels, eqLevel)
+            array.push(eqhBars, prevBar)
+            array.push(eqhLabels, eqLbl)
+            if array.size(eqhLines) > maxZones
+                line.delete(array.shift(eqhLines))
+                array.shift(eqhLevels)
+                array.shift(eqhBars)
+                label.delete(array.shift(eqhLabels))
+            break
+
+if showEQHL and not na(pl) and array.size(swingLows) >= 2
+    for i = 0 to array.size(swingLows) - 2
+        float prevLow = array.get(swingLows, i)
+        if math.abs(pl - prevLow) / prevLow * 100 < eqThreshold
+            int prevBar = array.get(swingLowBars, i)
+            float eqLevel = math.avg(pl, prevLow)
+            line eqLine = line.new(prevBar, eqLevel, bar_index, eqLevel, color=color.new(#089981, 30), style=line.style_dashed, width=1)
+            label eqLbl = label.new(bar_index, eqLevel, "SSL", color=color.new(#089981, 20), textcolor=color.white, style=label.style_label_up, size=size.tiny)
+            array.push(eqlLines, eqLine)
+            array.push(eqlLevels, eqLevel)
+            array.push(eqlBars, prevBar)
+            array.push(eqlLabels, eqLbl)
+            if array.size(eqlLines) > maxZones
+                line.delete(array.shift(eqlLines))
+                array.shift(eqlLevels)
+                array.shift(eqlBars)
+                label.delete(array.shift(eqlLabels))
+            break
+
+if array.size(eqhLines) > 0
+    for i = 0 to array.size(eqhLines) - 1
+        line.set_x2(array.get(eqhLines, i), bar_index)
+
+if array.size(eqlLines) > 0
+    for i = 0 to array.size(eqlLines) - 1
+        line.set_x2(array.get(eqlLines, i), bar_index)
+
+
+// =====================================================================
+// LIQUIDITY SWEEP DETECTION
+// =====================================================================
+
+var bool  bslSwept = false
+var int   bslSweptBar = 0
+var float bslSweptLevel = na
+var int   lastBslSweepBar = 0
+
+var bool  sslSwept = false
+var int   sslSweptBar = 0
+var float sslSweptLevel = na
+var int   lastSslSweepBar = 0
+
+if showSweep and array.size(eqhLevels) > 0 and (bar_index - lastBslSweepBar) > sweepCooldown
+    for i = array.size(eqhLevels) - 1 to 0
+        float lvl = array.get(eqhLevels, i)
+        bool isSwept = false
+        if sweepWickOnly
+            isSwept := high > lvl and close < lvl
+        else
+            isSwept := high > lvl
+        if isSwept and not bslSwept
+            bslSwept        := true
+            bslSweptBar     := bar_index
+            bslSweptLevel   := lvl
+            lastBslSweepBar := bar_index
+            label.new(bar_index, high, "BSL Swept", color=color.new(#f23645, 0), textcolor=color.white, style=label.style_label_down, size=size.small)
+            line.delete(array.get(eqhLines, i))
+            array.remove(eqhLines, i)
+            array.remove(eqhLevels, i)
+            array.remove(eqhBars, i)
+            label.delete(array.get(eqhLabels, i))
+            array.remove(eqhLabels, i)
+            break
+
+if showSweep and array.size(eqlLevels) > 0 and (bar_index - lastSslSweepBar) > sweepCooldown
+    for i = array.size(eqlLevels) - 1 to 0
+        float lvl = array.get(eqlLevels, i)
+        bool isSwept = false
+        if sweepWickOnly
+            isSwept := low < lvl and close > lvl
+        else
+            isSwept := low < lvl
+        if isSwept and not sslSwept
+            sslSwept        := true
+            sslSweptBar     := bar_index
+            sslSweptLevel   := lvl
+            lastSslSweepBar := bar_index
+            label.new(bar_index, low, "SSL Swept", color=color.new(#089981, 0), textcolor=color.white, style=label.style_label_up, size=size.small)
+            line.delete(array.get(eqlLines, i))
+            array.remove(eqlLines, i)
+            array.remove(eqlLevels, i)
+            array.remove(eqlBars, i)
+            label.delete(array.get(eqlLabels, i))
+            array.remove(eqlLabels, i)
+            break
+
+if bslSwept and (bar_index - bslSweptBar > smrLookback)
+    bslSwept := false
+if sslSwept and (bar_index - sslSweptBar > smrLookback)
+    sslSwept := false
+
+
+// =====================================================================
+// MARKET STRUCTURE SHIFT (MSS)
+// =====================================================================
+
+bool breakUp   = not na(lastSwingHigh) and close > lastSwingHigh and close[1] <= lastSwingHigh
+bool breakDown = not na(lastSwingLow) and close < lastSwingLow and close[1] >= lastSwingLow
+
+bool isBOS_Up   = breakUp and trend == 1
+bool isBOS_Down = breakDown and trend == -1
+bool isMSS_Up   = breakUp and trend != 1
+bool isMSS_Down = breakDown and trend != -1
+
+if breakUp
+    trend := 1
+if breakDown
+    trend := -1
+
+if showBOS and isBOS_Up
+    line.new(lastSHBar, lastSwingHigh, bar_index, lastSwingHigh, color=#089981, style=line.style_solid, width=1)
+    label.new(bar_index, lastSwingHigh, "BOS", color=color.new(#089981, 20), textcolor=#089981, style=label.style_label_up, size=size.tiny)
+
+if showBOS and isBOS_Down
+    line.new(lastSLBar, lastSwingLow, bar_index, lastSwingLow, color=#f23645, style=line.style_solid, width=1)
+    label.new(bar_index, lastSwingLow, "BOS", color=color.new(#f23645, 20), textcolor=#f23645, style=label.style_label_down, size=size.tiny)
+
+if showMSS and isMSS_Up
+    line.new(lastSHBar, lastSwingHigh, bar_index, lastSwingHigh, color=#26a69a, style=line.style_dashed, width=2)
+    label.new(bar_index, lastSwingHigh, "MSS", color=color.new(#26a69a, 10), textcolor=color.white, style=label.style_label_up, size=size.small)
+
+if showMSS and isMSS_Down
+    line.new(lastSLBar, lastSwingLow, bar_index, lastSwingLow, color=#ef5350, style=line.style_dashed, width=2)
+    label.new(bar_index, lastSwingLow, "MSS", color=color.new(#ef5350, 10), textcolor=color.white, style=label.style_label_down, size=size.small)
+
+
+// =====================================================================
+// ORDER BLOCKS
+// =====================================================================
+
+var box[]   bullOBBoxes = array.new_box(0)
+var float[] bullOBTops  = array.new_float(0)
+var float[] bullOBBots  = array.new_float(0)
+
+var box[]   bearOBBoxes = array.new_box(0)
+var float[] bearOBTops  = array.new_float(0)
+var float[] bearOBBots  = array.new_float(0)
+
+if showOB and isMSS_Up
+    int obIdx = 1
+    for i = 1 to 10
+        if close[i] < open[i]
+            obIdx := i
+            break
+    box newOB = box.new(bar_index[obIdx], high[obIdx], bar_index + 5, low[obIdx], bgcolor=obColor_bull, border_color=color.new(#089981, 40), border_width=1, text="+OB", text_color=#089981, text_size=size.tiny, text_halign=text.align_left)
+    array.push(bullOBBoxes, newOB)
+    array.push(bullOBTops, high[obIdx])
+    array.push(bullOBBots, low[obIdx])
+    if array.size(bullOBBoxes) > maxZones
+        box.delete(array.shift(bullOBBoxes))
+        array.shift(bullOBTops)
+        array.shift(bullOBBots)
+
+if showOB and isMSS_Down
+    int obIdx = 1
+    for i = 1 to 10
+        if close[i] > open[i]
+            obIdx := i
+            break
+    box newOB = box.new(bar_index[obIdx], high[obIdx], bar_index + 5, low[obIdx], bgcolor=obColor_bear, border_color=color.new(#f23645, 40), border_width=1, text="-OB", text_color=#f23645, text_size=size.tiny, text_halign=text.align_left)
+    array.push(bearOBBoxes, newOB)
+    array.push(bearOBTops, high[obIdx])
+    array.push(bearOBBots, low[obIdx])
+    if array.size(bearOBBoxes) > maxZones
+        box.delete(array.shift(bearOBBoxes))
+        array.shift(bearOBTops)
+        array.shift(bearOBBots)
+
+// OB Mitigation & Extension
+if array.size(bullOBBoxes) > 0
+    for i = array.size(bullOBBoxes) - 1 to 0
+        float obTop = array.get(bullOBTops, i)
+        float obBot = array.get(bullOBBots, i)
+        if obMitigate and close <= obTop and close >= obBot
+            box.set_bgcolor(array.get(bullOBBoxes, i), color.new(#089981, 92))
+            box.set_border_color(array.get(bullOBBoxes, i), color.new(#089981, 85))
+            box.set_text(array.get(bullOBBoxes, i), "+OB (used)")
+            box.set_text_color(array.get(bullOBBoxes, i), color.new(#089981, 60))
+            array.remove(bullOBBoxes, i)
+            array.remove(bullOBTops, i)
+            array.remove(bullOBBots, i)
+        else
+            box.set_right(array.get(bullOBBoxes, i), bar_index + 5)
+
+if array.size(bearOBBoxes) > 0
+    for i = array.size(bearOBBoxes) - 1 to 0
+        float obTop = array.get(bearOBTops, i)
+        float obBot = array.get(bearOBBots, i)
+        if obMitigate and close >= obBot and close <= obTop
+            box.set_bgcolor(array.get(bearOBBoxes, i), color.new(#f23645, 92))
+            box.set_border_color(array.get(bearOBBoxes, i), color.new(#f23645, 85))
+            box.set_text(array.get(bearOBBoxes, i), "-OB (used)")
+            box.set_text_color(array.get(bearOBBoxes, i), color.new(#f23645, 60))
+            array.remove(bearOBBoxes, i)
+            array.remove(bearOBTops, i)
+            array.remove(bearOBBots, i)
+        else
+            box.set_right(array.get(bearOBBoxes, i), bar_index + 5)
+
+
+// =====================================================================
+// FAIR VALUE GAPS
+// =====================================================================
+
+var box[]   fvgBoxes = array.new_box(0)
+var float[] fvgTops  = array.new_float(0)
+var float[] fvgBots  = array.new_float(0)
+var bool[]  fvgBull  = array.new_bool(0)
+var bool[]  fvgMit   = array.new_bool(0)
+
+bool isBullFVG = showFVG and low > high[2] and close[1] > open[1]
+float bullFVGTop = low
+float bullFVGBot = high[2]
+float bullFVGSize = bullFVGTop - bullFVGBot
+
+bool isBearFVG = showFVG and high < low[2] and close[1] < open[1]
+float bearFVGTop = low[2]
+float bearFVGBot = high
+float bearFVGSize = bearFVGTop - bearFVGBot
+
+float minFVGSize = atrVal * 0.15
+
+if isBullFVG and bullFVGSize > minFVGSize
+    box newBox = box.new(bar_index[1], bullFVGTop, bar_index + 10, bullFVGBot, bgcolor=fvgColor_bull, border_color=color.new(#089981, 60), border_width=1, text="+FVG", text_color=#089981, text_size=size.tiny, text_halign=text.align_left)
+    array.push(fvgBoxes, newBox)
+    array.push(fvgTops, bullFVGTop)
+    array.push(fvgBots, bullFVGBot)
+    array.push(fvgBull, true)
+    array.push(fvgMit, false)
+    if array.size(fvgBoxes) > maxZones
+        box.delete(array.shift(fvgBoxes))
+        array.shift(fvgTops)
+        array.shift(fvgBots)
+        array.shift(fvgBull)
+        array.shift(fvgMit)
+
+if isBearFVG and bearFVGSize > minFVGSize
+    box newBox = box.new(bar_index[1], bearFVGTop, bar_index + 10, bearFVGBot, bgcolor=fvgColor_bear, border_color=color.new(#f23645, 60), border_width=1, text="-FVG", text_color=#f23645, text_size=size.tiny, text_halign=text.align_left)
+    array.push(fvgBoxes, newBox)
+    array.push(fvgTops, bearFVGTop)
+    array.push(fvgBots, bearFVGBot)
+    array.push(fvgBull, false)
+    array.push(fvgMit, false)
+    if array.size(fvgBoxes) > maxZones
+        box.delete(array.shift(fvgBoxes))
+        array.shift(fvgTops)
+        array.shift(fvgBots)
+        array.shift(fvgBull)
+        array.shift(fvgMit)
+
+// FVG Mitigation & iFVG
+if array.size(fvgBoxes) > 0
+    for i = array.size(fvgBoxes) - 1 to 0
+        if i >= array.size(fvgBoxes)
+            break
+        float gapTop = array.get(fvgTops, i)
+        float gapBot = array.get(fvgBots, i)
+        bool  isBull = array.get(fvgBull, i)
+        bool  isMit  = array.get(fvgMit, i)
+        
+        if not isMit
+            bool mitigated = false
+            if isBull
+                mitigated := low <= gapTop and low >= gapBot
+            else
+                mitigated := high >= gapBot and high <= gapTop
+            bool broken = false
+            if isBull
+                broken := close < gapBot
+            else
+                broken := close > gapTop
+            if mitigated or broken
+                if showIFVG and not broken
+                    color ifvgBg = color.new(#089981, 85)
+                    color ifvgBd = color.new(#089981, 70)
+                    string ifvgTx = "+iFVG"
+                    color ifvgTc = #089981
+                    if isBull
+                        ifvgBg := color.new(#f23645, 85)
+                        ifvgBd := color.new(#f23645, 70)
+                        ifvgTx := "-iFVG"
+                        ifvgTc := #f23645
+                    box.set_bgcolor(array.get(fvgBoxes, i), ifvgBg)
+                    box.set_border_color(array.get(fvgBoxes, i), ifvgBd)
+                    box.set_text(array.get(fvgBoxes, i), ifvgTx)
+                    box.set_text_color(array.get(fvgBoxes, i), ifvgTc)
+                    array.set(fvgMit, i, true)
+                else if fvgMitigate
+                    box.delete(array.get(fvgBoxes, i))
+                    array.remove(fvgBoxes, i)
+                    array.remove(fvgTops, i)
+                    array.remove(fvgBots, i)
+                    array.remove(fvgBull, i)
+                    array.remove(fvgMit, i)
+            else
+                box.set_right(array.get(fvgBoxes, i), bar_index + 5)
+        else
+            bool iFVGBroken = false
+            if isBull
+                iFVGBroken := close > gapTop
+            else
+                iFVGBroken := close < gapBot
+            if iFVGBroken
+                if fvgMitigate
+                    box.delete(array.get(fvgBoxes, i))
+                array.remove(fvgBoxes, i)
+                array.remove(fvgTops, i)
+                array.remove(fvgBots, i)
+                array.remove(fvgBull, i)
+                array.remove(fvgMit, i)
+            else
+                box.set_right(array.get(fvgBoxes, i), bar_index + 5)
+
+
+// =====================================================================
+// OB + iFVG CONFLUENCE DETECTION
+// =====================================================================
+
+var int confluenceCount = 0
+confluenceCount := 0
+
+// Check if any iFVG overlaps with an active OB
+if array.size(fvgBoxes) > 0
+    for i = 0 to array.size(fvgBoxes) - 1
+        if i >= array.size(fvgBoxes)
+            break
+        bool isMitFvg = array.get(fvgMit, i)
+        if not isMitFvg
+            break
+        float ifvgTop = array.get(fvgTops, i)
+        float ifvgBot = array.get(fvgBots, i)
+        bool ifvgIsBull = array.get(fvgBull, i)
+        
+        // Check overlap with bullish OBs
+        if not ifvgIsBull and array.size(bullOBBoxes) > 0
+            for j = 0 to array.size(bullOBBoxes) - 1
+                float oTop = array.get(bullOBTops, j)
+                float oBot = array.get(bullOBBots, j)
+                bool overlaps = ifvgTop >= oBot and oTop >= ifvgBot
+                if overlaps
+                    confluenceCount += 1
+                    box.set_border_color(array.get(bullOBBoxes, j), color.new(#ff9800, 20))
+                    box.set_border_width(array.get(bullOBBoxes, j), 3)
+                    box.set_text(array.get(bullOBBoxes, j), "+OB [C]")
+                    box.set_border_color(array.get(fvgBoxes, i), color.new(#ff9800, 20))
+                    box.set_border_width(array.get(fvgBoxes, i), 3)
+                    break
+        
+        // Check overlap with bearish OBs
+        if ifvgIsBull and array.size(bearOBBoxes) > 0
+            for j = 0 to array.size(bearOBBoxes) - 1
+                float oTop = array.get(bearOBTops, j)
+                float oBot = array.get(bearOBBots, j)
+                bool overlaps = ifvgTop >= oBot and oTop >= ifvgBot
+                if overlaps
+                    confluenceCount += 1
+                    box.set_border_color(array.get(bearOBBoxes, j), color.new(#ff9800, 20))
+                    box.set_border_width(array.get(bearOBBoxes, j), 3)
+                    box.set_text(array.get(bearOBBoxes, j), "-OB [C]")
+                    box.set_border_color(array.get(fvgBoxes, i), color.new(#ff9800, 20))
+                    box.set_border_width(array.get(fvgBoxes, i), 3)
+                    break
+
+
+// =====================================================================
+// BREAKER BLOCKS
+// =====================================================================
+
+var box[]   breakerBoxes = array.new_box(0)
+var float[] breakerTops  = array.new_float(0)
+var float[] breakerBots  = array.new_float(0)
+var bool[]  breakerBull  = array.new_bool(0)
+
+if showBreaker and array.size(bearOBBoxes) > 0
+    for i = array.size(bearOBBoxes) - 1 to 0
+        float obTop = array.get(bearOBTops, i)
+        float obBot = array.get(bearOBBots, i)
+        if close > obTop
+            box bkBox = box.new(bar_index[1], obTop, bar_index + 10, obBot, bgcolor=breakerColor_bull, border_color=color.new(#26a69a, 50), border_width=2, text="+Breaker", text_color=#26a69a, text_size=size.tiny, text_halign=text.align_left)
+            array.push(breakerBoxes, bkBox)
+            array.push(breakerTops, obTop)
+            array.push(breakerBots, obBot)
+            array.push(breakerBull, true)
+            box.delete(array.get(bearOBBoxes, i))
+            array.remove(bearOBBoxes, i)
+            array.remove(bearOBTops, i)
+            array.remove(bearOBBots, i)
+            if array.size(breakerBoxes) > maxZones
+                box.delete(array.shift(breakerBoxes))
+                array.shift(breakerTops)
+                array.shift(breakerBots)
+                array.shift(breakerBull)
+            break
+
+if showBreaker and array.size(bullOBBoxes) > 0
+    for i = array.size(bullOBBoxes) - 1 to 0
+        float obTop = array.get(bullOBTops, i)
+        float obBot = array.get(bullOBBots, i)
+        if close < obBot
+            box bkBox = box.new(bar_index[1], obTop, bar_index + 10, obBot, bgcolor=breakerColor_bear, border_color=color.new(#ef5350, 50), border_width=2, text="-Breaker", text_color=#ef5350, text_size=size.tiny, text_halign=text.align_left)
+            array.push(breakerBoxes, bkBox)
+            array.push(breakerTops, obTop)
+            array.push(breakerBots, obBot)
+            array.push(breakerBull, false)
+            box.delete(array.get(bullOBBoxes, i))
+            array.remove(bullOBBoxes, i)
+            array.remove(bullOBTops, i)
+            array.remove(bullOBBots, i)
+            if array.size(breakerBoxes) > maxZones
+                box.delete(array.shift(breakerBoxes))
+                array.shift(breakerTops)
+                array.shift(breakerBots)
+                array.shift(breakerBull)
+            break
+
+if array.size(breakerBoxes) > 0
+    for i = array.size(breakerBoxes) - 1 to 0
+        float bkTop = array.get(breakerTops, i)
+        float bkBot = array.get(breakerBots, i)
+        bool  isBullBk = array.get(breakerBull, i)
+        bool mitigated = false
+        if isBullBk
+            mitigated := close < bkBot
+        else
+            mitigated := close > bkTop
+        if mitigated
+            box.delete(array.get(breakerBoxes, i))
+            array.remove(breakerBoxes, i)
+            array.remove(breakerTops, i)
+            array.remove(breakerBots, i)
+            array.remove(breakerBull, i)
+        else
+            box.set_right(array.get(breakerBoxes, i), bar_index + 5)
+
+
+// =====================================================================
+// SMR SIGNAL
+// =====================================================================
+
+var int smrCooldownBars = 20
+var int lastSmrBar = 0
+
+bool bearishSMR = false
+bool bullishSMR = false
+
+if showSMR and (bar_index - lastSmrBar) > smrCooldownBars
+    if bslSwept and isMSS_Down and (bar_index - bslSweptBar <= smrLookback)
+        bearishSMR := true
+        bslSwept   := false
+        lastSmrBar := bar_index
+    if sslSwept and isMSS_Up and (bar_index - sslSweptBar <= smrLookback)
+        bullishSMR := true
+        sslSwept   := false
+        lastSmrBar := bar_index
+
+if bearishSMR
+    label.new(bar_index, high + atrVal * 0.5, "SMR SELL", color=color.new(#f23645, 0), textcolor=color.white, style=label.style_label_down, size=size.normal)
+
+if bullishSMR
+    label.new(bar_index, low - atrVal * 0.5, "SMR BUY", color=color.new(#089981, 0), textcolor=color.white, style=label.style_label_up, size=size.normal)
+
+
+// =====================================================================
+// SESSION HIGHLIGHTING
+// =====================================================================
+
+inLondon = not na(time(timeframe.period, londonSess, sessTZ))
+inNY     = not na(time(timeframe.period, nySess, sessTZ))
+
+color londBg = na
+if showLondon and inLondon and not inNY
+    londBg := color.new(#26a69a, 92)
+
+color nyBg = na
+if showNY and inNY and not inLondon
+    nyBg := color.new(#ef5350, 92)
+
+color overlapBg = na
+if showLondon and showNY and inLondon and inNY
+    overlapBg := color.new(#7c4dff, 90)
+
+bgcolor(londBg, title="London")
+bgcolor(nyBg, title="New York")
+bgcolor(overlapBg, title="Overlap")
+
+
+// =====================================================================
+// ALERTS
+// =====================================================================
+
+alertcondition(bearishSMR, title="Bearish SMR", message="BEARISH SMR detected! BSL swept + MSS confirmed.")
+alertcondition(bullishSMR, title="Bullish SMR", message="BULLISH SMR detected! SSL swept + MSS confirmed.")
+alertcondition(isMSS_Down, title="Bearish MSS", message="Bearish MSS detected.")
+alertcondition(isMSS_Up, title="Bullish MSS", message="Bullish MSS detected.")
+
+
+// =====================================================================
+// DASHBOARD
+// =====================================================================
+
+if showDashboard
+    var table dash = table.new(position.top_right, 2, 7, bgcolor=color.new(#1e222d, 5), border_color=color.new(#434651, 40), border_width=1, frame_color=color.new(#363a45, 30), frame_width=2)
+    
+    if barstate.islast
+        table.cell(dash, 0, 0, "ICT SMR", text_color=#e0e0e0, text_size=size.small, bgcolor=color.new(#2962ff, 20))
+        table.cell(dash, 1, 0, "Scanner", text_color=#e0e0e0, text_size=size.small, bgcolor=color.new(#2962ff, 20))
+        
+        string trendTxt = "Neutral"
+        color trendCol = #787b86
+        if trend == 1
+            trendTxt := "BULLISH"
+            trendCol := #089981
+        else if trend == -1
+            trendTxt := "BEARISH"
+            trendCol := #f23645
+        table.cell(dash, 0, 1, "Trend", text_color=#9598a1, text_size=size.tiny)
+        table.cell(dash, 1, 1, trendTxt, text_color=trendCol, text_size=size.tiny)
+        
+        int totalOBs = array.size(bullOBBoxes) + array.size(bearOBBoxes)
+        table.cell(dash, 0, 2, "Active OBs", text_color=#9598a1, text_size=size.tiny)
+        table.cell(dash, 1, 2, str.tostring(totalOBs), text_color=#e0e0e0, text_size=size.tiny)
+        
+        table.cell(dash, 0, 3, "Active FVGs", text_color=#9598a1, text_size=size.tiny)
+        table.cell(dash, 1, 3, str.tostring(array.size(fvgBoxes)), text_color=#e0e0e0, text_size=size.tiny)
+        
+        string bslTxt = "No"
+        color bslCol = #787b86
+        if bslSwept
+            bslTxt := "YES"
+            bslCol := #f23645
+        table.cell(dash, 0, 4, "BSL Pending", text_color=#9598a1, text_size=size.tiny)
+        table.cell(dash, 1, 4, bslTxt, text_color=bslCol, text_size=size.tiny)
+        
+        string sslTxt = "No"
+        color sslCol = #787b86
+        if sslSwept
+            sslTxt := "YES"
+            sslCol := #089981
+        table.cell(dash, 0, 5, "SSL Pending", text_color=#9598a1, text_size=size.tiny)
+        table.cell(dash, 1, 5, sslTxt, text_color=sslCol, text_size=size.tiny)
+        
+        string confTxt = str.tostring(confluenceCount)
+        color confCol = #787b86
+        if confluenceCount > 0
+            confCol := #ff9800
+        table.cell(dash, 0, 6, "Confluence", text_color=#9598a1, text_size=size.tiny)
+        table.cell(dash, 1, 6, confTxt, text_color=confCol, text_size=size.tiny)

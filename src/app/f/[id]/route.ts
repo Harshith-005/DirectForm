@@ -77,8 +77,12 @@ export async function POST(
     }
 
     // ─── 4. EXTRACT RESERVED FIELDS ───
+    const thanksUrl = new URL(`${process.env.NEXT_PUBLIC_APP_URL}/thanks`);
+    if (origin) {
+      thanksUrl.searchParams.set("return", origin);
+    }
     const redirectUrl =
-      rawData._next || rawData._redirect || form.redirect_url || `${process.env.NEXT_PUBLIC_APP_URL}/thanks`;
+      rawData._next || rawData._redirect || form.redirect_url || thanksUrl.toString();
     const replyTo = rawData._replyto;
     const customSubject = rawData._subject;
     const gotcha = rawData._gotcha;
